@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unread</title>
+<meta name="claude:search" content="Pranav's intro page, set in a script nobody has seen before. It starts in ordinary English, and the letters change one or two at a time as you read down. By the end you can read the first line, which you could not read when you arrived. Then you can write a note in the script and copy it.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#471a20">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23471a20'/%3E%3Cpath d='M16 17c2-3 5-1 4 2s-6 5-9 1 0-11 6-11 9 6 8 10-3 6-3 6' fill='none' stroke='%23bcdcec' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="unread.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans&family=Noto+Sans+Arabic&family=Noto+Sans+Bengali&family=Noto+Sans+Devanagari&family=Noto+Sans+Gujarati&family=Noto+Sans+Oriya&display=swap">
+<link rel="stylesheet" href="unread.css">
+</head>
+<body>
+<a class="skip" href="#text">Just the text</a>
+<header class="bar">
+  <a href="#text" id="toText">Just the text</a>
+  <button type="button" id="sound" aria-pressed="false">Sound off</button>
+</header>
+
+<main id="page">
+<section id="start" class="start">
+  <p class="line fixed" data-lines="2" data-phone="3">You can read this.</p>
+  <p class="aside">Pranav here. That’s plain English, in letters you haven’t met yet. Read down the page and they’ll come to you, one or two at a time.</p>
+</section>
+
+<section id="hello">
+  <h1 class="line b" data-lines="1">Hi, I’m Pranav.</h1>
+  <p class="aside"><button type="button" id="say" aria-label="Play how to pronounce Pranav">Hear it</button><audio id="voice" src="name-pronounce.mp3" preload="none"></audio></p>
+  <div class="plate" aria-hidden="true"></div>
+  <p class="line b" data-learn="bd">I build software that runs in production, and the bare metal it runs on.</p>
+  <p class="line b">I’ve scaled products beyond $4M and 50K MAU.</p>
+  <p class="aside hint">Stuck on a letter? Touch it.</p>
+  <p class="line b">I live in Bengaluru.</p>
+  <p class="line b" id="now" data-learn="eh">It’s <time id="clock">3:04:27 pm</time> here right now, <span id="mood">probably at my desk shipping something.</span></p>
+</section>
+
+<section id="stuff">
+  <h2 class="line b" data-lines="1" data-learn="f">Cool stuff</h2>
+
+  <article id="june">
+    <h3 class="line b">Reveal in June 2027.</h3>
+    <div class="count" role="timer" aria-label="Time left until 1 June 2027 in India">
+      <p class="line b" data-lines="1" data-learn="y"><span id="cd">160</span> days</p>
+      <p class="line b" data-lines="1" data-learn="r"><span id="ch">12</span> hours</p>
+      <p class="line b" data-lines="1"><span id="cm">31</span> minutes</p>
+      <p class="line b" data-lines="1" data-learn="n"><span id="cs">05</span> seconds</p>
+    </div>
+    <p class="line b">Ask me in person.</p>
+  </article>
+
+  <article id="slides">
+    <h3 class="line b" data-lines="1"><a href="https://slidesgpt.com" target="_blank" rel="noopener">SlidesGPT</a></h3>
+    <p class="line b" data-learn="kp">Top AI presentation maker in the ChatGPT and Claude Store.</p>
+    <p class="line b" data-rows="2 3" data-phone="3" data-learn="s">5M+ users generated 10M+ decks.</p>
+    <p class="aside"><a href="https://slidesgpt.com" target="_blank" rel="noopener">slidesgpt.com ↗</a></p>
+  </article>
+
+  <article id="gov">
+    <p class="line b" data-learn="o">The next one stays quiet. Come back when you can read it.</p>
+    <h3 class="line fixed shut">Sovereign AI for the Indian Government.</h3>
+  </article>
+
+  <article id="namma">
+    <h3 class="line b" data-learn="c"><a href="https://www.moneycontrol.com/news/india/bengaluru-police-roll-out-ai-enabled-emergency-helpline-namma-112-adds-10-languages-including-spanish-french-13903333.html" target="_blank" rel="noopener">Bengaluru Police 112</a></h3>
+    <p class="line b" data-learn="gw">AI voice agents for the Namma 112 emergency helpline, answering in 10 languages.</p>
+    <ul class="scripts" aria-label="The ten languages">
+      <li lang="bn" title="Bengali">বাংলা</li><li lang="gu" title="Gujarati">ગુજરાતી</li><li lang="or" title="Odia">ଓଡ଼ିଆ</li><li lang="mni" title="Manipuri">মণিপুরী</li><li lang="ks" title="Kashmiri">कश्मीरी</li><li lang="ne" title="Nepali">नेपाली</li><li lang="as" title="Assamese">অসমীয়া</li><li lang="es" title="Spanish">Español</li><li lang="fr" title="French">Français</li><li lang="ar" dir="rtl" title="Arabic">العربية</li>
+    </ul>
+    <p class="aside"><a href="https://www.moneycontrol.com/news/india/bengaluru-police-roll-out-ai-enabled-emergency-helpline-namma-112-adds-10-languages-including-spanish-french-13903333.html" target="_blank" rel="noopener">Moneycontrol ↗</a></p>
+  </article>
+
+  <article id="mirzapur">
+    <h3 class="line b" data-lines="1"><a href="https://theadvertisingclub.net/award/emvies-2025-results/" target="_blank" rel="noopener">Mirzapur S3</a></h3>
+    <p class="line b" data-rows="2 6 4" data-learn="z">300K+ users on Mirzapur Season 3 AI campaign for Amazon Prime Video.</p>
+    <p class="line b" data-rows="2 6">Crossed $500K+. Won the Grand EMVIE Award 2025.</p>
+    <p class="aside"><a href="https://theadvertisingclub.net/award/emvies-2025-results/" target="_blank" rel="noopener">EMVIE Awards ↗</a></p>
+  </article>
+
+  <article id="copverse">
+    <h3 class="line b" data-learn="j"><a href="https://www.interactiveavenues.com/insights/interactive-avenues-wins-digital-agency-of-the-year-at-mma-smarties-india/index.html" target="_blank" rel="noopener">Join The Copverse</a></h3>
+    <p class="line b" data-rows="4 5" data-learn="av">Amazon Prime Video India AI campaign for Indian Police Force.</p>
+    <p class="line b" data-rows="2 2 3" data-phone="3" data-learn="u">20K users, sole engineer, MMA Smarties Gold.</p>
+    <p class="aside"><a href="https://www.interactiveavenues.com/insights/interactive-avenues-wins-digital-agency-of-the-year-at-mma-smarties-india/index.html" target="_blank" rel="noopener">Smarties Gold ↗</a></p>
+  </article>
+
+  <article id="pipeline">
+    <h3 class="line b" data-learn="m">Autonomous YouTube Channel Pipeline</h3>
+    <p class="line b" id="auto" data-learn="lt">Automated viral videos AI, built on <a href="https://remotion.dev" target="_blank" rel="noopener">Remotion</a>.</p>
+    <p class="line b" data-lines="1" data-learn="q">Acquired for $50K.</p>
+    <p class="aside"><a href="https://remotion.dev" target="_blank" rel="noopener">remotion.dev ↗</a></p>
+  </article>
+</section>
+
+<div class="plate" aria-hidden="true"></div>
+
+<section id="machines">
+  <h2 class="line b" data-lines="1">My machines</h2>
+  <p class="line b" data-learn="i">Everything starts at the laptop and ends up on one of the always-on machines.</p>
+  <div class="mac"><h3 class="line b">MacBook Pro 16″</h3>
+  <p class="line b">I can close my laptop and my agents still keep running.</p></div>
+  <div class="mac"><h3 class="line b">Workstation</h3>
+  <p class="line b">12 cores, 64 GB RAM. Runs Proxmox.</p></div>
+  <div class="mac"><h3 class="line b">Raspberry Pi 5</h3>
+  <p class="line b">Home server in a mini PC case.</p></div>
+  <div class="mac"><h3 class="line b">Hetzner</h3>
+  <p class="line b">8 vCPU, 16 GB RAM, Fedora. One slice of the rack is mine.</p></div>
+  <div class="mac"><h3 class="line b">iPhone</h3>
+  <p class="line b">Walkie-talkie and dispatch.</p></div>
+  <div class="mac"><h3 class="line b">iPad</h3>
+  <p class="line b">When I’m at a cafe.</p></div>
+</section>
+
+<section id="write">
+  <h2 class="line b" data-lines="1">Write to me</h2>
+  <p class="line b">If any of this is useful to you, I’d like to hear about it. Email is best.</p>
+  <ul class="contacts">
+    <li><a href="mailto:hey@pranava.dev">hey@pranava.dev <span>Email</span></a></li>
+    <li><a href="https://x.com/thecmdrunner" target="_blank" rel="noopener">@thecmdrunner <span>X</span></a></li>
+    <li><a href="https://github.com/thecmdrunner" target="_blank" rel="noopener">thecmdrunner <span>GitHub</span></a></li>
+    <li><a href="https://linkedin.com/in/pranavk7" target="_blank" rel="noopener">pranavk7 <span>LinkedIn</span></a></li>
+  </ul>
+  <p class="aside ps">p.s.</p>
+  <p class="line b" id="ps">Prod is fine, trust me.</p>
+</section>
+
+<section id="again" class="again">
+  <p class="line fixed" data-lines="2" data-phone="3">You can read this.</p>
+</section>
+
+<section id="note" class="note">
+  <p class="line b">It hasn’t changed since you got here.</p>
+  <h2 class="line b" data-learn="x">Now write the next line.</h2>
+  <textarea id="words" rows="1" maxlength="60" aria-label="Your note. It is drawn in the script as you type." placeholder="type here" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>
+  <div class="send">
+    <div>
+      <div class="acts">
+        <button type="button" id="copyText">Copy as text</button>
+        <button type="button" id="copyPic">Copy as picture</button>
+        <a id="mail" href="mailto:hey@pranava.dev">Email it to me</a>
+      </div>
+      <p class="aside" id="said" role="status">The text version is made of dots, so it pastes into any chat. It isn’t encryption. It’s only unread.</p>
+    </div>
+    <pre class="block" id="block" aria-hidden="true"></pre>
+  </div>
+  <p class="aside"><a href="#gov" id="backGov">There’s one line up there you couldn’t read yet ↑</a></p>
+</section>
+</main>
+
+<main id="text">
+  <h1>Hi, I’m Pranav.</h1>
+  <p>I build software that runs in production, and the bare metal it runs on. I’ve scaled products beyond $4M and 50K MAU.</p>
+  <p>I live in Bengaluru. It’s <time id="clock2">now</time> here right now, <span id="mood2">usually at my desk.</span></p>
+  <h2>Cool stuff</h2>
+  <h3>Reveal in June 2027</h3>
+  <p>Opens in <span id="left2">a while</span>. Ask me in person.</p>
+  <h3><a href="https://slidesgpt.com" target="_blank" rel="noopener">SlidesGPT</a></h3>
+  <p>Top AI presentation maker in the ChatGPT and Claude Store. 5M+ users generated 10M+ decks.</p>
+  <h3>Sovereign AI for the Indian Government.</h3>
+  <h3><a href="https://www.moneycontrol.com/news/india/bengaluru-police-roll-out-ai-enabled-emergency-helpline-namma-112-adds-10-languages-including-spanish-french-13903333.html" target="_blank" rel="noopener">Bengaluru Police 112</a></h3>
+  <p>AI voice agents for the Namma 112 emergency helpline, answering in 10 languages: Bengali, Gujarati, Odia, Manipuri, Kashmiri, Nepali, Assamese, Spanish, French and Arabic.</p>
+  <h3><a href="https://theadvertisingclub.net/award/emvies-2025-results/" target="_blank" rel="noopener">Mirzapur S3</a></h3>
+  <p>300K+ users on Mirzapur Season 3 AI campaign for Amazon Prime Video. Crossed $500K+. Won the Grand EMVIE Award 2025.</p>
+  <h3><a href="https://www.interactiveavenues.com/insights/interactive-avenues-wins-digital-agency-of-the-year-at-mma-smarties-india/index.html" target="_blank" rel="noopener">Join The Copverse</a></h3>
+  <p>Amazon Prime Video India AI campaign for Indian Police Force. 20K users, sole engineer, MMA Smarties Gold.</p>
+  <h3>Autonomous YouTube Channel Pipeline</h3>
+  <p>Automated viral videos AI, built on <a href="https://remotion.dev" target="_blank" rel="noopener">Remotion</a>. Acquired for $50K.</p>
+  <h2>My machines</h2>
+  <p>Everything starts at the laptop and ends up on one of the always-on machines.</p>
+  <ul>
+    <li>MacBook Pro 16″. I can close my laptop and my agents still keep running.</li>
+    <li>Workstation. 12 cores, 64 GB RAM. Runs Proxmox.</li>
+    <li>Raspberry Pi 5. Home server in a mini PC case.</li>
+    <li>Hetzner. 8 vCPU, 16 GB RAM, Fedora. One slice of the rack is mine.</li>
+    <li>iPhone. Walkie-talkie and dispatch.</li>
+    <li>iPad. When I’m at a cafe.</li>
+  </ul>
+  <h2>Write to me</h2>
+  <p>If any of this is useful to you, I’d like to hear about it. Email is best: <a href="mailto:hey@pranava.dev">hey@pranava.dev</a>.</p>
+  <ul>
+    <li><a href="https://x.com/thecmdrunner" target="_blank" rel="noopener">@thecmdrunner on X</a></li>
+    <li><a href="https://github.com/thecmdrunner" target="_blank" rel="noopener">thecmdrunner on GitHub</a></li>
+    <li><a href="https://linkedin.com/in/pranavk7" target="_blank" rel="noopener">pranavk7 on LinkedIn</a></li>
+  </ul>
+  <p>p.s. Prod is fine, trust me.</p>
+</main>
+<script src="metrics.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

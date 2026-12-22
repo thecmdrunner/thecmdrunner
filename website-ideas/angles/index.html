@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pranav, seven angles</title>
+<meta name="claude:search" content="Pranav's work as one cloud of dust. Turn it, and from seven exact angles the same grains line up into seven pictures, one for each project he built. Follow a single grain through all of them, or check the match in your own browser.">
+<meta name="theme-color" content="#dcdeda">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='%2315171a'%3E%3Ccircle cx='5' cy='5' r='1.6'/%3E%3Ccircle cx='10' cy='4' r='1'/%3E%3Ccircle cx='8' cy='8.500' r='2'/%3E%3Ccircle cx='12' cy='10' r='1.200'/%3E%3Ccircle cx='4.500' cy='11.500' r='1.200'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#15171a;--wall:#dcdeda;--edge:clamp(20px,4vw,56px);--k:1}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--wall);color:var(--ink);font:400 17px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-6px}
+canvas.held{cursor:grabbing}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+h1,h2,p,ul,ol,dl{margin:0;padding:0}
+.top{position:fixed;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:8px calc(var(--edge) - 10px);z-index:3;pointer-events:none}
+.top>*{display:flex;pointer-events:auto}
+.top button{min-height:44px;min-width:44px;padding:0 10px;font-size:15px}
+.top .name{font-weight:600;font-size:17px}
+.top button:hover,.row button:hover{text-decoration:underline;text-underline-offset:.3em}
+
+.caps{position:fixed;left:var(--edge);bottom:108px;width:min(392px,31vw);z-index:2;pointer-events:none}
+.cap{position:absolute;left:0;bottom:0;width:100%;opacity:0;visibility:hidden}
+.cap.on{visibility:visible;opacity:var(--k);pointer-events:none}
+.cap.on a,.cap.on button{pointer-events:auto}
+.cap h1,.cap h2{font-weight:560;font-size:clamp(34px,3.7vw,58px);line-height:1.0;letter-spacing:-.022em;font-stretch:calc(62% + var(--k)*56%);text-wrap:balance;margin-bottom:16px}
+.cap.metal h2{font-size:clamp(22px,1.9vw,28px);font-stretch:62%;letter-spacing:0;line-height:1.1;margin-bottom:6px}
+.cap p+p{margin-top:10px}
+.cap .count{font-variant-numeric:tabular-nums;font-weight:560}
+.cap .langs{line-height:1.7}
+.act{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+.act:hover{text-decoration-thickness:2px}
+.mail{display:inline-flex;align-items:center;min-height:48px;margin-top:4px;font-size:clamp(24px,2.1vw,31px);font-weight:560;letter-spacing:-.01em;font-stretch:108%;text-decoration-thickness:2px}
+.mail:hover{text-decoration-thickness:3px}
+.links{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px}
+.links a{display:inline-flex;align-items:center;min-height:44px}
+.behind{position:fixed;left:var(--edge);top:72px;opacity:0;transition:opacity .4s;z-index:2;max-width:300px;pointer-events:none}
+.behind.on{opacity:1}
+
+.row{position:fixed;left:calc(var(--edge) - 10px);right:calc(var(--edge) - 10px);bottom:14px;display:flex;justify-content:space-between;z-index:3}
+.row button{min-height:48px;padding:0 10px;font-size:15px;position:relative;white-space:nowrap;opacity:.72}
+.row button::before{content:"";position:absolute;left:10px;top:4px;width:7px;height:7px;border-radius:50%;background:var(--ink);transform:scale(.45);transform-origin:50% 50%;transition:transform .25s}
+.row button[aria-current=true]{opacity:1;font-weight:600}
+.row button[aria-current=true]::before{transform:scale(1.25)}
+
+.tip{position:fixed;left:var(--cx);top:var(--tipTop);translate:-50% 0;min-height:44px;padding:0 12px;font-size:15px;z-index:2;opacity:0;visibility:hidden;transition:opacity .35s}
+.tip.on{opacity:1;visibility:visible;transition-delay:.7s}
+.tip:hover{text-decoration:underline;text-underline-offset:.3em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.trace{position:fixed;right:var(--edge);top:50%;translate:0 -50%;width:min(236px,17vw);font-size:15px;line-height:1.35;z-index:2;opacity:0;visibility:hidden;transition:opacity .3s}
+.trace.on{opacity:1;visibility:visible}
+.trace b{font-weight:600;display:block}
+.trace li{list-style:none;padding:7px 0;opacity:.72}
+.trace li.seen{opacity:1}
+.trace li span{display:block}
+.trace button{min-height:44px;text-decoration:underline;text-underline-offset:.22em}
+.mark{position:fixed;left:0;top:0;z-index:2;pointer-events:none;opacity:0;width:0;height:0}
+.mark.on{opacity:1}
+.mark i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);box-shadow:0 0 0 2px #fff,inset 0 0 0 2px #fff}
+.mark i::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#d3172b}
+.mark span{position:absolute;left:18px;top:-17px;background:var(--ink);color:#fff;font-size:15px;line-height:1.25;padding:7px 10px;width:max-content;max-width:236px}
+
+dialog{border:0;padding:0;background:#eceeea;color:var(--ink);width:min(760px,100vw);max-width:100vw;max-height:100dvh;height:100dvh;margin:0 0 0 auto;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(21 23 26/.35)}
+.sheet{padding:18px clamp(20px,5vw,56px) 64px}
+.sheet .close{position:sticky;top:0;float:right;min-height:44px;min-width:44px;background:#eceeea;padding:0 10px;margin:-6px -10px 0 0;text-decoration:underline;text-underline-offset:.22em;z-index:1}
+.sheet h2{font-weight:560;font-size:32px;line-height:1.08;letter-spacing:-.02em;font-stretch:112%;margin:4px 0 18px}
+.sheet h3{font-weight:600;font-size:17px;margin:30px 0 6px}
+.sheet p{max-width:62ch}.sheet p+p{margin-top:12px}
+.sheet ul,.sheet ol{padding-left:0;list-style:none}.sheet li{padding:7px 0;max-width:62ch}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px;margin-top:16px}
+.pairs figure{margin:0}.pairs canvas{position:static;width:100%;height:auto;cursor:default;touch-action:auto}
+.pairs figcaption{font-size:15px;line-height:1.35;margin-top:5px;font-variant-numeric:tabular-nums}
+.btn{min-height:46px;padding:0 18px;background:var(--ink);color:#fff;margin-top:16px}
+.btn:hover{background:#000}
+
+.no-gl{overflow:auto}
+.no-gl .top,.no-gl .caps,.no-gl .row,.no-gl .stage,.no-gl .trace,.no-gl .mark,.no-gl .tip,.no-gl .behind{display:none}
+.no-gl #text{display:block;position:static;width:min(760px,100%);height:auto;max-height:none;margin:0}
+.no-gl #text .close{display:none}
+
+@media (max-width:819px){
+  body{font-size:16px;line-height:1.42}
+  .caps{left:20px;right:20px;width:auto;top:var(--capTop,560px);bottom:auto}
+  .cap{top:0;bottom:auto}
+  .cap h1,.cap h2{font-size:29px;margin-bottom:7px}
+  .cap.metal h2{font-size:22px;margin-bottom:3px}
+  .cap p+p{margin-top:6px}
+  .act{margin-top:0}
+  .links{margin-top:0}
+  .row{left:0;right:0;bottom:max(0px,env(safe-area-inset-bottom))}
+  .row button{flex:1;min-width:44px;min-height:46px;padding:0;font-size:0}
+  .row button::before{left:50%;top:50%;margin:-5px 0 0 -5px;width:10px;height:10px}
+  .top .wide{display:none}
+  .trace{display:none}
+  .tip{top:auto;bottom:44px;white-space:nowrap}
+  .row [data-go=hello]{display:none}
+  .mail{min-height:44px;margin-top:0}
+  .top{padding:4px 10px}
+  .top button{padding:0 9px}
+  .behind{left:20px;right:20px;top:50px;max-width:none;text-align:center}
+}
+@media (max-width:819px) and (max-height:780px){.cap h1,.cap h2{font-size:23px;margin-bottom:4px}.cap{font-size:15px;line-height:1.32}.cap p+p{margin-top:4px}.mail{font-size:21px}.cap .links{margin:-6px 0 -8px}}
+@media (max-height:640px) and (min-width:820px){.caps{bottom:76px}.cap h1,.cap h2{font-size:32px}}
+</style>
+</head>
+<body>
+<canvas id="c" class="stage" tabindex="0" role="application" aria-label="A cloud of dust. Left and right arrows walk around it, one stop at a time. Up looks down on it from above."></canvas>
+
+<header class="top">
+  <div><button class="name" data-go="hello">Pranav</button></div>
+  <div><button id="sound" aria-pressed="false">Sound off</button><button id="howBtn">How<span class="wide">&nbsp;this works</span></button><button id="textBtn">Just the text</button></div>
+</header>
+
+<p class="behind" id="behind">You&rsquo;re behind it now, so every picture reads backwards.</p>
+
+<main class="caps" id="caps">
+  <section class="cap" data-stop="hello">
+    <h1>Hi, I&rsquo;m Pranav.</h1>
+    <p>I build software that runs in production, and the bare metal it runs on. I&rsquo;ve scaled products beyond $4M and 50K MAU.</p>
+    <p class="wide-only">I live in Bengaluru. <span class="now"></span></p>
+    <p><b style="font-weight:600">This is one cloud of dust with seven pictures in it. Drag to walk around.</b></p>
+    <button class="act hear">Hear my name</button>
+  </section>
+  <section class="cap" data-stop="june">
+    <h2>June 2027</h2>
+    <p>The sheet comes off in <span class="count" id="count"></span>.</p>
+    <p>Ask me in person.</p>
+  </section>
+  <section class="cap metal" data-stop="macbook">
+    <h2>MacBook Pro 16&Prime;</h2>
+    <p>Between pictures, my machines. Everything starts at the laptop and ends up on one of the always-on ones. I can close it and my agents still keep running.</p>
+  </section>
+  <section class="cap" data-stop="slidesgpt">
+    <h2>SlidesGPT</h2>
+    <p>Top AI presentation maker in the ChatGPT and Claude Store. 5M+ users generated 10M+ decks.</p>
+    <a class="act" href="https://slidesgpt.com" target="_blank" rel="noopener">Visit slidesgpt.com</a>
+  </section>
+  <section class="cap metal" data-stop="workstation">
+    <h2>Workstation</h2><p>12 cores, 64 GB RAM. Runs Proxmox.</p>
+  </section>
+  <section class="cap" data-stop="government">
+    <h2>Sovereign AI for the Indian Government.</h2>
+  </section>
+  <section class="cap metal" data-stop="pi">
+    <h2>Raspberry Pi 5</h2><p>Home server in a mini PC case.</p>
+  </section>
+  <section class="cap" data-stop="112">
+    <h2>Bengaluru Police 112</h2>
+    <p>AI voice agents for the Namma 112 emergency helpline, answering in 10 languages.</p>
+    <p class="langs">বাংলা, ગુજરાતી, ଓଡ଼ିଆ, মণিপুরী, कश्मीरी, नेपाली, অসমীয়া, Español, Français, العربية</p>
+    <a class="act" href="https://www.moneycontrol.com/news/india/bengaluru-police-roll-out-ai-enabled-emergency-helpline-namma-112-adds-10-languages-including-spanish-french-13903333.html" target="_blank" rel="noopener">Read it on Moneycontrol</a>
+  </section>
+  <section class="cap metal" data-stop="hetzner">
+    <h2>Hetzner</h2><p>8 vCPU, 16 GB RAM, Fedora. One slice of a rack is mine.</p>
+  </section>
+  <section class="cap" data-stop="mirzapur">
+    <h2>Mirzapur S3</h2>
+    <p>300K+ users on the Season 3 AI campaign for Amazon Prime Video. Crossed $500K+. Won the Grand EMVIE Award 2025.</p>
+    <a class="act" href="https://theadvertisingclub.net/award/emvies-2025-results/" target="_blank" rel="noopener">Read the EMVIE results</a>
+  </section>
+  <section class="cap metal" data-stop="iphone">
+    <h2>iPhone</h2><p>Walkie-talkie / dispatch.</p>
+  </section>
+  <section class="cap" data-stop="copverse">
+    <h2>Join The Copverse</h2>
+    <p>Amazon Prime Video India AI campaign for Indian Police Force. 20K users, sole engineer, MMA Smarties Gold.</p>
+    <a class="act" href="https://www.interactiveavenues.com/insights/interactive-avenues-wins-digital-agency-of-the-year-at-mma-smarties-india/index.html" target="_blank" rel="noopener">Read about the Smarties Gold</a>
+  </section>
+  <section class="cap metal" data-stop="ipad">
+    <h2>iPad</h2><p>When I&rsquo;m at a cafe.</p>
+  </section>
+  <section class="cap" data-stop="video">
+    <h2>Autonomous YouTube Channel Pipeline</h2>
+    <p>Automated viral videos AI, built on <a href="https://remotion.dev" target="_blank" rel="noopener">Remotion</a>. Acquired for $50K.</p>
+  </section>
+  <section class="cap" data-stop="write">
+    <h2>Write to me</h2>
+    <p>If any of this is useful to you, I&rsquo;d like to hear about it. Email is best.</p>
+    <a class="mail" href="mailto:hey@pranava.dev">hey@pranava.dev</a>
+    <div class="links"><a href="https://x.com/thecmdrunner" target="_blank" rel="noopener">@thecmdrunner on X</a><a href="https://github.com/thecmdrunner" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/pranavk7" target="_blank" rel="noopener">LinkedIn</a></div>
+    <p>p.s. Prod is fine, trust me.</p>
+    <p class="hint">There&rsquo;s an eighth picture too. It isn&rsquo;t anywhere on this circle.</p>
+  </section>
+  <section class="cap" data-stop="above">
+    <h2>Prod is fine.</h2>
+    <p>This one was in the shadow on the floor the whole time.</p>
+    <button class="act" id="down">Back down</button>
+  </section>
+</main>
+
+<aside class="trace" id="trace" aria-label="The grain you are following">
+  <b id="traceHead">One grain, seven jobs</b>
+  <ol id="traceList"></ol>
+  <button id="drop">Let it go</button>
+</aside>
+<div class="mark" id="mark" aria-hidden="true"><i></i><span id="markText"></span></div>
+
+<button class="tip" id="tip">Tap the picture to follow one grain</button>
+<p class="sr" id="status" role="status"></p>
+<nav class="row" id="row" aria-label="Places to stand"></nav>
+
+<dialog id="how" aria-label="How this works"><div class="sheet">
+  <button class="close">Close</button>
+  <h2>How one cloud holds seven pictures</h2>
+  <p><span class="total"></span> grains of dust are loaded once. None of them ever moves, fades or switches off. The only thing that changes is the angle you look from.</p>
+  <p>It&rsquo;s a CT scan run backwards. A scanner takes pictures of a thing from many sides and works out what&rsquo;s inside. Here the pictures came first, and a solver looked for dust that would cast all of them at once. Then it nudged every grain until the pictures held.</p>
+  <p>Each row of the cloud holds a fixed amount of dust, and every picture has to use all of it. What a picture has no use for hangs around the edges as haze.</p>
+  <h3>Follow one grain</h3>
+  <p>Tap any picture and the nearest grain gets a ring round it. Turn the cloud and see what the same grain does in the next picture.</p>
+  <button class="btn" id="follow">Pick a grain for me</button>
+  <h3>Check it yourself</h3>
+  <p>This adds up the grains you have loaded, in your browser, from each angle, and compares the result with the picture as it was drawn. Only the subject counts, not the haze around it. 100% would be a perfect match. The last number is the same test taken three degrees off.</p>
+  <button class="btn" id="check">Run the check</button>
+  <div class="pairs" id="pairs"></div>
+  <h3>Where the idea comes from</h3>
+  <p>Computed tomography, and the algebraic reconstruction methods of Gordon, Bender and Herman (1970). Shadow Art by Mitra and Pauly (2009). The carved letter blocks on the cover of G&ouml;del, Escher, Bach.</p>
+</div></dialog>
+
+<dialog id="text" aria-label="Just the text"><div class="sheet">
+  <button class="close">Close</button>
+  <h2>Hi, I&rsquo;m Pranav.</h2>
+  <p>I build software that runs in production, and the bare metal it runs on. I&rsquo;ve scaled products beyond $4M and 50K MAU.</p>
+  <p>I live in Bengaluru. <span class="now">Usually at my desk shipping something.</span></p>
+  <p><button class="act hear">Hear my name</button></p>
+  <h3>Cool stuff</h3>
+  <ol>
+    <li>June 2027. <span class="count2"></span> to go. Ask me in person.</li>
+    <li><a href="https://slidesgpt.com" target="_blank" rel="noopener">SlidesGPT</a>. Top AI presentation maker in the ChatGPT and Claude Store. 5M+ users generated 10M+ decks.</li>
+    <li>Sovereign AI for the Indian Government.</li>
+    <li><a href="https://www.moneycontrol.com/news/india/bengaluru-police-roll-out-ai-enabled-emergency-helpline-namma-112-adds-10-languages-including-spanish-french-13903333.html" target="_blank" rel="noopener">Bengaluru Police 112</a>. AI voice agents for the Namma 112 emergency helpline, answering in 10 languages: Bengali, Gujarati, Odia, Manipuri, Kashmiri, Nepali, Assamese, Spanish, French, Arabic.</li>
+    <li><a href="https://theadvertisingclub.net/award/emvies-2025-results/" target="_blank" rel="noopener">Mirzapur S3</a>. 300K+ users on Mirzapur Season 3 AI campaign for Amazon Prime Video. Crossed $500K+. Won the Grand EMVIE Award 2025.</li>
+    <li><a href="https://www.interactiveavenues.com/insights/interactive-avenues-wins-digital-agency-of-the-year-at-mma-smarties-india/index.html" target="_blank" rel="noopener">Join The Copverse</a>. Amazon Prime Video India AI campaign for Indian Police Force. 20K users, sole engineer, MMA Smarties Gold.</li>
+    <li>Autonomous YouTube Channel Pipeline: Automated viral videos AI, built on <a href="https://remotion.dev" target="_blank" rel="noopener">Remotion</a>. Acquired for $50K.</li>
+  </ol>
+  <h3>My machines</h3>
+  <p>Everything starts at the laptop and ends up on one of the always-on machines.</p>
+  <ul>
+    <li>MacBook Pro 16&Prime;. I can close my laptop and my agents still keep running.</li>
+    <li>Workstation. 12 cores, 64 GB RAM. Runs Proxmox.</li>
+    <li>Raspberry Pi 5. Home server in a mini PC case.</li>
+    <li>Hetzner. 8 vCPU, 16 GB RAM, Fedora. One slice of a rack is mine.</li>
+    <li>iPhone. Walkie-talkie / dispatch.</li>
+    <li>iPad. When I&rsquo;m at a cafe.</li>
+  </ul>
+  <h3>Write to me</h3>
+  <p>If any of this is useful to you, I&rsquo;d like to hear about it. Email is best: <a href="mailto:hey@pranava.dev">hey@pranava.dev</a>. I&rsquo;m also <a href="https://x.com/thecmdrunner" target="_blank" rel="noopener">@thecmdrunner</a> on X, on <a href="https://github.com/thecmdrunner" target="_blank" rel="noopener">GitHub</a> and on <a href="https://linkedin.com/in/pranavk7" target="_blank" rel="noopener">LinkedIn</a>.</p>
+  <p>p.s. Prod is fine, trust me.</p>
+</div></dialog>
+<audio id="say" src="assets/name-pronounce.mp3" preload="none"></audio>
+<script type="module" src="app.js"></script>
+</body>
+</html>

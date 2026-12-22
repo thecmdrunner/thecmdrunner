@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pranav's beach</title>
+<meta name="claude:search" content="Pranav's intro page as a beach. Every wave wipes the sand and leaves the next part of the page carved in it: who he is, what he has shipped, his machines and how to write to him. You draw in wet sand with a finger, pull the tide in, and zoom from piles of 5 million grains down to a single one. The light follows the real time in Bengaluru.">
+<meta name="description" content="Hi, I'm Pranav. I build software that runs in production, and the bare metal it runs on.">
+<meta name="theme-color" content="#2b2119">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c9a878'/%3E%3Cpath d='M0 0h32v13c-4 4-7-2-12 1s-9 1-12 0-6-2-8 1z' fill='%231d6a6e'/%3E%3Cpath d='M0 15c2-3 5-2 8-1s7 3 12 0 8 3 12-1' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..700&family=Playpen+Sans:wght@400&family=Baloo+2:wght@500&family=Baloo+Da+2:wght@500&family=Baloo+Bhai+2:wght@500&family=Baloo+Bhaina+2:wght@500&family=Baloo+Bhaijaan+2:wght@500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="plain">
+<script>if (window.WebGL2RenderingContext) { document.body.className = "live wait"; window.__late = setTimeout(function () { document.body.className = "plain"; }, 12000); }</script>
+<canvas id="sand" aria-label="A beach. Draw in the sand with your finger or mouse."></canvas>
+
+<header id="top">
+  <button type="button" class="mark" data-go="hello">Pranav</button>
+  <div class="right">
+    <span class="when"><span class="scrubber" data-time role="slider" tabindex="0" aria-label="Time in Bengaluru. Drag to move the sun." aria-valuemin="0" aria-valuemax="1439" aria-valuenow="0"></span> <span class="place">in Bengaluru</span></span>
+    <button type="button" id="sound" aria-pressed="false"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.8h3L10 4.4v11.2L6 12.2H3z"/><path class="waves" d="M13 7.4c1.2 1.5 1.2 3.7 0 5.2M15.4 5.4c2.2 2.7 2.2 6.5 0 9.2"/><path class="cut" d="M13.2 7.8l4.4 4.4m0-4.4l-4.4 4.4"/></svg><span>Sound off</span></button>
+    <button type="button" id="tide" aria-expanded="false" aria-controls="table">Tide table</button>
+  </div>
+</header>
+
+<main id="page">
+  <section id="hello" class="cap on">
+    <h1>Hi, I’m Pranav. <button type="button" id="say" aria-label="Play how to pronounce Pranav"><svg viewBox="0 0 14 14" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 5.2h2.6l3-2.5v8.6l-3-2.5H2z"/><path d="M10 4.6c1.1 1.3 1.1 3.5 0 4.8"/></svg><span>hear it</span></button></h1>
+    <p class="lede">I build software that runs in production, and the bare metal it runs on. I’ve scaled products beyond $4M and 50K MAU.</p>
+    <p>I live in Bengaluru. It’s <time data-time class="scrubber" tabindex="-1"></time> here right now, <span data-aside></span> The city has no beach, so I made one.</p>
+  </section>
+
+  <section id="grain" class="cap">
+    <h2>Cool stuff</h2>
+    <p class="far">One grain of sand is one person who used something I built. The piles are to scale. 5 million people come to about half a litre.</p>
+    <p class="near"><span id="count" aria-live="polite"></span></p>
+    <p class="do"><button type="button" id="zoom">Go down to one grain</button></p>
+    <div class="piles">
+      <button type="button" class="pile" data-go="slidesgpt"><b>5M+</b> SlidesGPT</button>
+      <button type="button" class="pile" data-go="mirzapur-s3"><b>300K+</b> Mirzapur S3</button>
+      <button type="button" class="pile" data-go="join-the-copverse"><b>20K</b> Copverse</button>
+    </div>
+  </section>
+
+  <section id="june-2027" class="cap">
+    <h2>June 2027</h2>
+    <p class="count" role="timer" aria-label="Time left until 1 June 2027 in India"><span><b data-left></b> days</span> <span><b data-left></b> h</span> <span><b data-left></b> min</span> <span><b data-left></b> s</span></p>
+    <p>Ask me in person.</p>
+    <p class="hint">Dig if you like.</p>
+  </section>
+
+  <section id="slidesgpt" class="cap">
+    <h2><a href="https://slidesgpt.com" target="_blank" rel="noopener">SlidesGPT</a></h2>
+    <p>Top AI presentation maker in the ChatGPT and Claude Store. 5M+ users generated 10M+ decks.</p>
+    <p class="do"><button type="button" id="stamp">Press a slide</button> <span id="made" class="hint" aria-live="polite">Or tap the sand where you want it.</span></p>
+  </section>
+
+  <section id="indian-government" class="cap">
+    <h2 class="long">Sovereign AI for the Indian Government.</h2>
+    <p class="do hint"><span>Brush the sand off.</span> <button type="button" id="knock">Try the lock</button> <span id="shut" aria-live="polite">It stays shut.</span></p>
+  </section>
+
+  <section id="bengaluru-112" class="cap">
+    <h2>Bengaluru Police 112</h2>
+    <p>AI voice agents for the Namma 112 emergency helpline, answering in 10 languages. <a href="https://www.moneycontrol.com/news/india/bengaluru-police-roll-out-ai-enabled-emergency-helpline-namma-112-adds-10-languages-including-spanish-french-13903333.html" target="_blank" rel="noopener">Read it on Moneycontrol</a></p>
+    <p id="langs"><span class="on">Bengali</span>, <span>Gujarati</span>, <span>Odia</span>, <span>Manipuri</span>, <span>Kashmiri</span>, <span>Nepali</span>, <span>Assamese</span>, <span>Spanish</span>, <span>French</span>, <span>Arabic</span></p>
+    <p class="do"><button type="button" id="lang">Next language</button> <span class="hint">Shake sand with sound and it draws. One figure each.</span></p>
+  </section>
+
+  <section id="mirzapur-s3" class="cap">
+    <h2><a href="https://theadvertisingclub.net/award/emvies-2025-results/" target="_blank" rel="noopener">Mirzapur S3</a></h2>
+    <p>300K+ users on Mirzapur Season 3 AI campaign for Amazon Prime Video. Crossed $500K+. Won the Grand EMVIE Award 2025.</p>
+    <p class="hint">300,000 coloured grains, one for each of them. Go on, smudge it.</p>
+    <img class="still" src="assets/mirzapur-s3.jpg" alt="Amazon Prime Video India Mirzapur Season 3 AI campaign poster" width="750" height="375" loading="lazy">
+  </section>
+
+  <section id="join-the-copverse" class="cap">
+    <h2><a href="https://www.interactiveavenues.com/insights/interactive-avenues-wins-digital-agency-of-the-year-at-mma-smarties-india/index.html" target="_blank" rel="noopener">Join The Copverse</a></h2>
+    <p>Amazon Prime Video India AI campaign for Indian Police Force. 20K users, sole engineer, MMA Smarties Gold.</p>
+    <p class="hint">20,000 grains make a picture this small. One engineer, one set of footprints.</p>
+    <img class="still" src="assets/copverse.jpg" alt="Amazon Prime Video India Indian Police Force campaign visual" width="750" height="375" loading="lazy">
+  </section>
+
+  <section id="viral-video-pipeline" class="cap">
+    <h2 class="long">Autonomous YouTube Channel Pipeline</h2>
+    <p>Automated viral videos AI, built on <a href="https://remotion.dev" target="_blank" rel="noopener">Remotion</a>. Acquired for $50K.</p>
+    <p class="hint">Nobody is holding the rake.</p>
+  </section>
+
+  <section id="machines" class="cap">
+    <h2>My machines</h2>
+    <p>Everything starts at the laptop and ends up on one of the always-on machines.</p>
+    <div id="devices" role="group" aria-label="Machines">
+      <button type="button" data-device="macbook" aria-pressed="true">MacBook Pro 16″</button><button type="button" data-device="workstation" aria-pressed="false">Workstation</button><button type="button" data-device="pi" aria-pressed="false">Raspberry Pi 5</button><button type="button" data-device="hetzner" aria-pressed="false">Hetzner</button><button type="button" data-device="iphone" aria-pressed="false">iPhone</button><button type="button" data-device="ipad" aria-pressed="false">iPad</button>
+    </div>
+    <div id="notes" aria-live="polite">
+      <p data-note="macbook" class="on"><b class="only-plain">MacBook Pro 16″. </b>I can close my laptop and my agents still keep running. <button type="button" id="lid">Close the laptop</button></p>
+      <p data-note="workstation"><b class="only-plain">Workstation. </b>12 cores, 64 GB RAM. Runs Proxmox.</p>
+      <p data-note="pi"><b class="only-plain">Raspberry Pi 5. </b>Home server in a mini PC case.</p>
+      <p data-note="hetzner"><b class="only-plain">Hetzner. </b>8 vCPU, 16 GB RAM, Fedora. One slice of this rack is mine.</p>
+      <p data-note="iphone"><b class="only-plain">iPhone. </b>Walkie-talkie / dispatch.</p>
+      <p data-note="ipad"><b class="only-plain">iPad. </b>When I’m at a cafe.</p>
+    </div>
+  </section>
+
+  <section id="write" class="cap">
+    <h2 class="vh">Write to me</h2>
+    <p class="lede">If any of this is useful to you, I’d like to hear about it. Email is best: <a href="mailto:hey@pranava.dev">hey@pranava.dev</a>.</p>
+    <p>I’m also <a href="https://x.com/thecmdrunner" target="_blank" rel="noopener">@thecmdrunner</a> on X, and on <a href="https://github.com/thecmdrunner" target="_blank" rel="noopener">GitHub</a> and <a href="https://linkedin.com/in/pranavk7" target="_blank" rel="noopener">LinkedIn</a>.</p>
+    <p class="hint">The sand works too, but the tide reads it first.</p>
+  </section>
+
+  <section id="ps" class="cap">
+    <h2 class="vh">p.s.</h2>
+    <p class="lede">p.s. Prod is fine, trust me.</p>
+    <p class="hint">Try to rub it out.</p>
+    <p class="ends"><a href="mailto:hey@pranava.dev">hey@pranava.dev</a> <a href="https://x.com/thecmdrunner" target="_blank" rel="noopener">X</a> <a href="https://github.com/thecmdrunner" target="_blank" rel="noopener">GitHub</a> <a href="https://linkedin.com/in/pranavk7" target="_blank" rel="noopener">LinkedIn</a></p>
+  </section>
+</main>
+
+<p id="hint">Draw in the sand. Pull the sea to turn the page.</p>
+
+<nav id="nav" aria-label="Waves">
+  <button type="button" id="prev" aria-label="Previous wave" hidden><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5"/></svg></button>
+  <button type="button" id="next"><span>Next wave</span><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12m-5-5 5 5 5-5"/></svg></button>
+</nav>
+
+<div id="table" inert aria-label="Tide table">
+  <ol>
+    <li><button type="button" data-go="hello">Hello</button></li>
+    <li><button type="button" data-go="grain">Cool stuff</button></li>
+    <li><button type="button" data-go="june-2027">June 2027</button></li>
+    <li><button type="button" data-go="slidesgpt">SlidesGPT</button></li>
+    <li><button type="button" data-go="indian-government">Indian Government</button></li>
+    <li><button type="button" data-go="bengaluru-112">Bengaluru Police 112</button></li>
+    <li><button type="button" data-go="mirzapur-s3">Mirzapur S3</button></li>
+    <li><button type="button" data-go="join-the-copverse">Join The Copverse</button></li>
+    <li><button type="button" data-go="viral-video-pipeline">Video pipeline</button></li>
+    <li><button type="button" data-go="machines">Machines</button></li>
+    <li><button type="button" data-go="write">Write to me</button></li>
+    <li><button type="button" data-go="ps">p.s.</button></li>
+  </ol>
+  <button type="button" id="read">Read it as a plain page</button>
+</div>
+<button type="button" id="back">Back to the beach</button>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

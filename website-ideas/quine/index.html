@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pranav, set in source</title>
+<meta name="claude:search" content="Pranav's intro page, drawn entirely with the characters of its own source code. The page opens on its complete 15,000 character program. Scroll, and those same characters walk into every scene, from a greeting to a 112 in ten scripts to a film strip, then return home. Pick any character to follow it, or change it and watch the page change.">
+<meta name="theme-color" content="#f6c915">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6c915'/%3E%3Ctext x='16' y='24' font-size='25' font-family='Georgia,serif' text-anchor='middle' fill='%2317120c'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/literata-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/literata-500i.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Type;font-weight:500;src:url(fonts/literata-500.woff2) format("woff2")}
+@font-face{font-family:Type;font-weight:500;font-style:italic;src:url(fonts/literata-500i.woff2) format("woff2")}
+@font-face{font-family:Type;font-weight:900;src:url(fonts/literata-900.woff2) format("woff2")}
+@font-face{font-family:Type;font-weight:500;src:url(fonts/latinext.woff2) format("woff2");unicode-range:U+2033}
+@font-face{font-family:Type;font-weight:500;src:url(fonts/bengali.woff2) format("woff2");unicode-range:U+0980-09FF}
+@font-face{font-family:Type;font-weight:500;src:url(fonts/gujarati.woff2) format("woff2");unicode-range:U+0A80-0AFF}
+@font-face{font-family:Type;font-weight:500;src:url(fonts/oriya.woff2) format("woff2");unicode-range:U+0B00-0B7F}
+@font-face{font-family:Type;font-weight:500;src:url(fonts/devanagari.woff2) format("woff2");unicode-range:U+0900-097F}
+@font-face{font-family:Type;font-weight:500;src:url(fonts/arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+FE70-FEFF}
+:root{color-scheme:only light;--yellow:#f6c915;--ink:#17120c;--red:#b20823;background:var(--yellow);color:var(--ink);font:500 17px/1.5 Type,Georgia,serif;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scrollbar-width:none}
+:root::-webkit-scrollbar{display:none}
+*{box-sizing:border-box}
+body{margin:0}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:2px}
+
+.js.show{scroll-snap-type:y mandatory}
+.stops i{display:block;height:100svh;scroll-snap-align:start;scroll-snap-stop:always}
+.stops::after{content:"";display:block;height:40svh}
+canvas{position:fixed;inset:0;width:100%;height:100svh;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+html:not(.show) :is(.stops,canvas,.bar,.over){display:none}
+
+.over{position:fixed;inset:0;height:100svh;pointer-events:none;overflow:hidden}
+.over a,.over button{position:absolute;pointer-events:auto;transition:opacity .2s}
+.over a span,.over button span{position:absolute;border-bottom:2px solid var(--red)}
+.over a:hover span,.over button:hover span{border-bottom-width:4px}
+.ring{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px;border:2.5px solid var(--ink);border-radius:50%}
+
+.bar{position:fixed;left:0;right:0;top:calc(100svh - 56px);height:56px;display:flex;align-items:center;gap:26px;padding:0 max(20px,3vw);font-size:16px;line-height:1.2}
+.bar>p{margin:0 auto 0 0;font-variant-numeric:tabular-nums}
+.bar button{height:44px;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.bar button:hover{text-decoration-thickness:3px}
+.bar b{font-weight:900}
+.held{gap:20px}
+.held p{min-width:0}
+.held.bad{background:var(--ink);color:var(--yellow)}
+.held.bad :focus-visible{outline-color:var(--yellow)}
+.held input{width:44px;height:44px;font:inherit;font-size:20px;text-align:center;color:inherit;background:none;border:2.5px solid currentColor;border-radius:0;padding:0;margin-left:8px}
+.held label{display:flex;align-items:center;white-space:nowrap}
+@media(max-width:700px){.bar{gap:18px;font-size:15px;padding:0 20px}.wide{display:none}.hint{display:block}.held{gap:14px}}
+
+main{max-width:41rem;margin:0 auto;padding:clamp(32px,8vh,88px) 20px 96px}
+.show main{display:none}
+main h1{font-weight:900;font-size:clamp(44px,9vw,76px);line-height:1;letter-spacing:-.01em;margin:0 0 28px}
+main h2{font-weight:900;font-size:26px;line-height:1.2;margin:56px 0 14px}
+main p,main ol,main ul{margin:0 0 16px}
+main ol,main ul{padding-left:1.3em}
+main li{margin-bottom:12px;padding-left:.2em}
+main a{color:var(--red);text-underline-offset:3px;text-decoration-thickness:1.5px}
+main a:hover{text-decoration-thickness:3px}
+main .do{display:inline-block;min-height:44px;font-weight:500;text-decoration:underline;text-underline-offset:4px;margin-right:22px}
+main pre{font:500 15px/1.5 Type,Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:24px 0 0}
+.lead{font-size:21px;line-height:1.45}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>
+// The shell. It holds the plain text, links, sound and the picker. It draws none of the characters.
+document.documentElement.className = "js show"
+window.broke = []
+addEventListener("error", e => { if (e.message) { broke.push(e.message); window.onbroke?.(e.message) } })
+addEventListener("unhandledrejection", e => { broke.push(String(e.reason)); window.onbroke?.(String(e.reason)) })
+</script>
+</head>
+<body>
+<main id="text" tabindex="-1">
+<p class="tools"><button class="do" data-do="show">Back to the characters</button></p>
+<h1>Hi, I’m Pranav.</h1>
+<p class="lead">I build software that runs in production, and the bare metal it runs on. I’ve scaled products beyond $4M and 50K MAU.</p>
+<p>I live in Bengaluru. <span id="now">Usually at my desk shipping something.</span></p>
+<p><button class="do" data-do="name">Hear how to say my name</button></p>
+
+<h2>Cool stuff</h2>
+<ol>
+<li><b>Reveal in June 2027.</b> <span id="left"></span> Ask me in person.</li>
+<li><a href="https://slidesgpt.com" target="_blank" rel="noopener">SlidesGPT</a>. Top AI presentation maker in the ChatGPT and Claude Store. 5M+ users generated 10M+ decks.</li>
+<li>Sovereign AI for the Indian Government.</li>
+<li><a href="https://www.moneycontrol.com/news/india/bengaluru-police-roll-out-ai-enabled-emergency-helpline-namma-112-adds-10-languages-including-spanish-french-13903333.html" target="_blank" rel="noopener">Bengaluru Police 112</a>. AI voice agents for the Namma 112 emergency helpline, answering in 10 languages: Bengali, Gujarati, Odia, Manipuri, Kashmiri, Nepali, Assamese, Spanish, French and Arabic.</li>
+<li><a href="https://theadvertisingclub.net/award/emvies-2025-results/" target="_blank" rel="noopener">Mirzapur S3</a>. 300K+ users on Mirzapur Season 3 AI campaign for Amazon Prime Video. Crossed $500K+. Won the Grand EMVIE Award 2025.</li>
+<li><a href="https://www.interactiveavenues.com/insights/interactive-avenues-wins-digital-agency-of-the-year-at-mma-smarties-india/index.html" target="_blank" rel="noopener">Join The Copverse</a>. Amazon Prime Video India AI campaign for Indian Police Force. 20K users, sole engineer, MMA Smarties Gold.</li>
+<li>Autonomous YouTube Channel Pipeline: Automated viral videos AI, built on <a href="https://remotion.dev" target="_blank" rel="noopener">Remotion</a>. Acquired for $50K.</li>
+</ol>
+
+<h2>My machines</h2>
+<p>Everything starts at the laptop and ends up on one of the always-on machines.</p>
+<ul>
+<li>MacBook Pro 16″. I can close my laptop and my agents still keep running.</li>
+<li>Workstation. 12 cores, 64 GB RAM. Runs Proxmox.</li>
+<li>Raspberry Pi 5. Home server in a mini PC case.</li>
+<li>Hetzner. 8 vCPU, 16 GB RAM, Fedora. One slice of this rack is mine.</li>
+<li>iPhone. Walkie-talkie / dispatch.</li>
+<li>iPad. When I’m at a cafe.</li>
+</ul>
+
+<h2>Write to me</h2>
+<p>If any of this is useful to you, I’d like to hear about it. Email is best: <a href="mailto:hey@pranava.dev">hey@pranava.dev</a>. I’m also <a href="https://x.com/thecmdrunner" target="_blank" rel="noopener">@thecmdrunner</a> on X, and on <a href="https://github.com/thecmdrunner" target="_blank" rel="noopener">GitHub</a> and <a href="https://linkedin.com/in/pranavk7" target="_blank" rel="noopener">LinkedIn</a>.</p>
+<p>p.s. Prod is fine, trust me.</p>
+
+<h2>What is true about the other version</h2>
+<p>It is drawn by the program below, using only the characters of that program. The program reads itself from its own script tag. Nothing is pasted in. Every scene is the same <span class="total">15,000</span> characters in different places, spaces and line breaks included.</p>
+<p>A character here is what a reader would call one, so ণি counts once. The count at the bottom of the page is read back from the graphics card each time a scene settles, and checked against the text of the script.</p>
+<p>Some things sit outside the program: the fonts, one picture that tells the characters where to stand and is never drawn, this plain version, the links, the underlines, the sound, the picker and the row at the bottom. Remove all of that except the fonts and the picture, and the program still runs on an empty page with one canvas.</p>
+<pre id="listing" translate="no"></pre>
+<p style="margin-top:40px"><button class="do" data-do="show">Back to the characters</button></p>
+</main>
+
+<div class="stops" aria-hidden="true"></div>
+<canvas role="img" aria-label="The source code of this page, whose characters rearrange into each part of Pranav’s introduction. Choose Just the text to read it all."></canvas>
+<div class="over"><div class="ring" hidden></div></div>
+<div class="bar" id="bar">
+  <p><span id="count">Counting</span></p>
+  <button data-do="sound" aria-pressed="false">Sound</button>
+  <button data-do="text">Just the text</button>
+</div>
+<div class="bar held" id="held" role="status" hidden>
+  <p id="about"></p>
+  <label id="swap"><span>Change it to</span><input id="letter" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="New character"></label>
+  <button id="undo">Put it back</button>
+  <button id="drop">Let go</button>
+</div>
+
+<script id="core">/* I’m Pranav. This is my whole program, all 15,000 characters of it. Scroll, and the same ones get up and become the page. Red means running. */
+{
+const me = document.currentScript, source = me.text
+const { min, max, abs, hypot } = Math, dpr = min(2, devicePixelRatio)
+const canvas = document.querySelector("canvas")
+const W = canvas.clientWidth, H = canvas.clientHeight - 56
+const tall = H > W, m = max(20, W*.03), wide = W - 2*m
+const body = max(16, min(24, W/60)) // how I speak
+const foot = H*(tall ? .77 : .86) // words follow
+
+// One piece of type per character. Letters keep their accents.
+const cut = text => text.match(/\P{M}(\p{M}|(?<=्)\p{L})*/gu) ?? []
+let end = 0
+const type = cut(source).map(c =>
+  ({ c, at: (end += c.length) - c.length, face: "" }))
+const span = (at, text) =>
+  type.filter(t => t.at >= at && t.at < at + text.length)
+for (const note of source.matchAll(/\/\*.*\*\/|\/\/ .*/g))
+  for (const t of span(note.index, note[0])) t.face = "italic "
+
+// Set a line using the letters of the string that asked for it.
+// Borrow what it lacks. If none are left, you get a gap.
+const paper = (w, h) => new OffscreenCanvas(w, h)
+  .getContext("2d", { willReadFrequently: true })
+const pen = paper(2048, 2048)
+function say(text, x, y, size, right = W - m, i) {
+  const left = x, home = source.indexOf(text.slice(0, 15))
+  i ??= home < 0 ? 1e9 : type.findIndex(t => t.at == home)
+  for (const word of text.match(/\S*\s?/g)) {
+    const letters = cut(word), { width } = pen.measureText(word.trim())
+    if (/[ﺀ-ﻼ]/.test(word)) letters.reverse()
+    if (x + width*size/72 > right) x = left, y += size*1.3
+    for (const c of letters) {
+      let n = i
+      while (n < i + 9 && (type[n]?.c != c || type[n].spot)) n++
+      const near = n < i + 9, t = near ? type[n]
+        : type.find(t => t.c == c && !t.spot && !t.face)
+      const w = (t?.w ?? .5)*size
+      if (t) t.spot = [x + w/2, y, size]
+      if (near) i = n + 1
+      x += w
+    }
+  }
+  return y + size*1.3
+}
+
+// Two notes, side by side if wide.
+function notes(one, two, y = foot) {
+  const next = say(one, m, y, body, tall ? W - m : W/2 - m)
+  return say(two, tall ? m : W/2, tall ? next + 6 : y, body)
+}
+
+// Pour everyone who is left into a picture, in reading order.
+const rest = () => type.filter(t => !t.spot)
+const ems = crowd => crowd.reduce((sum, t) => sum + t.w, 0)
+function pour(paint, swell = 1.1, crowd = rest()) {
+  const all = ems(crowd)
+  if (!scene.mould) {
+    const c = paper(W, H)
+    paint(c)
+    const { data } = c.getImageData(0, 0, W, H)
+    const tone = (x, y) => data[((y | 0)*W + (x | 0))*4 + 3]/255
+    let ink = 0, rows, room
+    for (let i = 3; i < data.length; i += 4) ink += data[i] > 25
+    let size = (ink/all/.8)**.5*1.05 // start 5% bigger
+    do {
+      size *= .98, rows = [], room = 0
+      for (let y = size/2; y < H; y += size*.8)
+        for (let x = 0, from = 0; x <= W; x++)
+          if (x == W || tone(x, y) < .1) {
+            if (x - from > size) rows.push([from, x, y]), room += x - from
+            from = x + 1
+          }
+    } while (room < all*size)
+    scene.mould = [size, rows, room, tone]
+  }
+  const [size, rows, room, tone] = scene.mould
+  let i = 0, used = 0, full = 0
+  for (let [x, to, y] of rows) {
+    const line = [], start = used
+    full += to - x
+    while (crowd[i] && used + crowd[i].w/2 < full/room*all)
+      used += crowd[i].w, line.push(crowd[i++])
+    const pitch = (to - x)/(used - start)
+    for (const t of line) {
+      const w = t.w*pitch, mid = x + w/2
+      t.spot = [mid, y + size*.3, size*swell*tone(mid, y)]
+      x += w
+    }
+  }
+  return crowd
+}
+
+// Large words made of small type.
+const word = (lines, w = wide, h = foot - 2*body) => c => {
+  const font = size => c.font = `900 ${size}px Type`
+  font(100)
+  const long = max(...lines.map(l => c.measureText(l).width))
+  const high = lines.length*.84 - .04, size = min(100*w/long, h/high)
+  font(size)
+  lines.forEach((l, i) =>
+    c.fillText(l, m, (h - size*high)/2 + size*(.84*i + .8)))
+}
+
+function program(last) {
+  const [title, ...lines] = source.split("\n"), big = body*1.5
+  const top = say(title + "\n", m, m + big, big, W - m, 0)
+  const floor = last ? H - big*3 : H
+  let size = 20, rows, cols, i = cut(title).length + 1
+  do {
+    size *= .99
+    rows = (floor - top)/size/1.25 | 0, cols = (W - m)/size/34 | 0
+  } while (rows*cols < lines.length)
+  lines.forEach((line, k) => {
+    const x = m + (k/rows | 0)*(W - m)/cols, y = top + k%rows*size*1.25
+    if (last && k == lines.length - 1)
+      say(line, m, H - big*(tall ? 1.9 : 1), big, W - m, i)
+    else say(line + "\n", x, y, size, W*2, i)
+    i += cut(line).length + 1
+  })
+}
+
+const two = n => String(n | 0).padStart(2, 0)
+function hello() {
+  const ist = new Date(Date.now() + 198e5), h = ist.getUTCHours()
+  const time = `${h%12 || 12}:${two(ist.getUTCMinutes())}`
+  const half = h < 12 ? "am" : "pm", x = tall ? m : W/2
+  const y = notes("I build software that runs in production, and \
+the bare metal it runs on. I’ve scaled products beyond $4M and \
+50K MAU.", "I live in Bengaluru.")
+  const z = say(`Right now it’s ${time} ${half} here,`, x, y, body)
+  say(h > 22 || h < 6 ? "so I’m either asleep or shouldn’t be awake."
+    : h < 10 ? "probably starting the day with coffee."
+    : h < 19 ? "probably at my desk shipping something."
+    : "winding down or still at the keyboard.", x, z, body)
+  say("Hear it", W*(tall ? .77 : .85), m + body, body)
+  pour(word(tall ? ["Hi,", "I’m", "Pra", "nav."]
+    : ["Hi, I’m", "Pranav."]))
+}
+
+function june() {
+  const s = max(0, Date.UTC(2027, 4, 31, 18, 30) - Date.now())/1000
+  const left = [s/3600%24, s/60%60, s%60].map(two).join(":")
+  say(`${s/86400 | 0} days ${left}`, m, m + W/11, W/10)
+  const y = notes("until the reveal, 1 June 2027. Ask me in person.",
+    "Every letter you need is here. I have only kept back the order.",
+    m + W/9 + body*2.6)
+  pour(c => c.fillRect(m, max(y, H*.44), wide, H*.56), 1.1,
+    rest().sort((a, b) => b.n - a.n))
+}
+
+function slides() {
+  notes("SlidesGPT. Top AI presentation maker in the ChatGPT and \
+Claude Store.", "5M+ users generated 10M+ decks. slidesgpt.com",
+    m + body)
+  const cols = tall ? 1 : 3, rows = tall ? 4 : 2
+  const top = body*(tall ? 9 : 5)
+  pour(c => {
+    for (let i = 0; i < 6; i++) {
+      const w = wide/cols, h = (H - top)/rows
+      c.setTransform(w, 0, 0, h, m + i%cols*w, top + (i/cols | 0)*h)
+      c.fillRect(0, 0, .96, .94)
+      c.clearRect(.07, .09, .3 + i%4*.12, .13)
+      for (let j = 0; j < 4; j++)
+        if (i%2) c.clearRect(.07, .32 + j*.15, .8 - j*i%3*.16, .08)
+        else c.clearRect(.07 + j*.22, .72 - j*.12, .16, .12 + j*.12)
+    }
+  })
+}
+
+// I can’t share the details, so they’re printed over themselves.
+function sovereign() {
+  say("Sovereign AI for the Indian Government.", m, H*.18, body*2)
+  pour(c => [1, .9, .97, .5].forEach((w, i) =>
+    c.fillRect(m, H*(.38 + i*.15), wide*w, H*.1)), 3)
+}
+
+function police() {
+  "বাংলা, ગુજરાતી, ଓଡ଼ିଆ, মণিপুরী, कश्मीरी, नेपाली, \
+অসমীয়া, Español, Français, ﺍﻟﻌﺮﺑﻴﺔ"
+    .split(", ").forEach((name, i) => tall
+      ? say(name, m + i%2*wide/2, H*(.36 + (i >> 1)*.085), 34)
+      : say(name, W*.79, foot*(i + 1)/10.5, foot/18))
+  notes("Voice agents for the Bengaluru Police 112 emergency \
+helpline, answering in 10 languages.",
+    "Read about it on Moneycontrol.")
+  pour(word(["112"], tall ? wide : W*.7, tall ? H*.31 : foot - 2*body))
+}
+
+const poster = new Image
+poster.src = "faces.png" // where to stand, never drawn
+function mirzapur() {
+  notes("300K+ users on Mirzapur Season 3 AI campaign for Amazon \
+Prime Video. Twenty of them to every character here.",
+    "Crossed $500K+. Won the Grand EMVIE Award 2025.")
+  const h = foot - 2*body, w = h*2.4
+  pour(c => c.drawImage(poster, W/2 - w/2, 0, w, h))
+}
+
+function copverse() {
+  type.find(t => t.c == "I" && !t.face).spot =
+    [W*.1, foot - 2*body, tall ? 190 : foot*.66]
+  notes("Join The Copverse, for Amazon Prime Video India (Indian \
+Police Force). 20K users. Won MMA Smarties Gold.",
+    "I was the only engineer on the build.")
+  const crowd = rest(), across = (crowd.length*W/foot)**.5 | 0
+  const gap = W*.77/across
+  const rise = (foot - 2*body - m)*across/crowd.length
+  crowd.forEach((t, i) => t.spot =
+    [W*.2 + i%across*gap, m + (i/across | 0)*rise, gap*1.6])
+}
+
+function film() {
+  notes("Autonomous YouTube Channel Pipeline. Automated viral \
+videos AI, built on Remotion.", "Acquired for $50K.")
+  const cols = tall ? 2 : 4, w = W/cols, h = (foot - 2*body)*cols/4
+  for (const t of pour(c => {
+    c.textAlign = "center", c.lineWidth = w/25
+    for (const [i, text] of ["3", "2", "1", "$50K"].entries()) {
+      const size = w*(i > 2 ? .3 : .7)
+      c.setTransform(1, 0, 0, 1, (i%cols + .5)*w, ((i/cols | 0) + .5)*h)
+      c.fillRect(-w/2, h*-.48, w, h*.96)
+      c.clearRect(w*-.47, h*-.35, w*.94, h*.7)
+      for (let j = 0; j < 12; j++)
+        c.clearRect((j%6/6 - .46)*w, h*(j > 5 ? .39 : -.45), w/12, h*.06)
+      c.beginPath(), c.arc(0, 0, w*.42, 0, 7), c.stroke()
+      c.font = `900 ${size}px Type`
+      c.fillText(text, 0, size*.34)
+    }
+  })) t.spot[0] = (t.spot[0] + clock/20)%W
+  return "moving"
+}
+
+// The big lines are my machines. The small ones are traffic.
+function machines() {
+  ["Everything starts at the laptop and ends up on one of the \
+always-on machines.", "MacBook Pro 16″. I can close my laptop and \
+my agents still keep running.",
+    "Workstation. 12 cores, 64 GB RAM. Runs Proxmox.",
+    "Raspberry Pi 5. Home server in a mini PC case.",
+    "Hetzner. 8 vCPU, 16 GB RAM, Fedora. One slice of this \
+rack is mine.",
+    "iPhone. Walkie-talkie / dispatch. iPad. When I’m at a cafe."
+  ].forEach((line, i) => say(line, m, H*i/6 + 2*body, body))
+  const lanes = tall ? 13 : 7, top = body*(tall ? 3.6 : 2.6)
+  const size = wide*lanes*6/ems(rest())
+  let s = clock/30
+  for (const t of rest()) {
+    const lane = s/wide%(lanes*6) | 0, x = s%wide
+    const y = H*(lane/lanes | 0)/6 + top + lane%lanes*(H/6 - top)/lanes
+    t.spot = [m + (lane%2 ? wide - x : x), y + size, size*1.1]
+    s += t.w*size
+  }
+  return "moving"
+}
+
+function write() {
+  notes("Write to me. If any of this is useful to you, I’d like to \
+hear about it. Email is best: hey@pranava.dev",
+    "I’m also @thecmdrunner on X, GitHub and LinkedIn.")
+  pour(word(tall ? ["hey@", "pran", "ava", ".dev"]
+    : ["hey@", "pranava.dev"]))
+}
+
+function down() {
+  say("Trust me, I said. Put the 1 back.", m, H*.2, 2*body)
+  pour(c => c.fill(new Path2D(`M0 ${H} Q${W*.4} ${H*.2} ${W} ${H}`)))
+}
+
+let scene, scenes, p, clock = 0, before = 0, mx = -999, my = 0
+// Still pictures are set every second, the rest every frame.
+const sets = []
+function lay(n) {
+  const old = sets[n]
+  if (old && !old.moves && before - old.at < 999) return old
+  for (const t of type) t.spot = 0
+  scene = scenes[n]
+  const moves = scene(n), at = before
+  return sets[n] = Object.assign(type.map(t => t.spot), { moves, at })
+}
+
+// They go in twelve groups. Sideways first, then up or down.
+const calm =
+  matchMedia("(prefers-reduced-motion: reduce)").matches
+const data = new Float32Array(type.length*4)
+const ease = u => (u = max(0, min(1, u)))*u*u*(u*(u*6 - 15) + 10)
+function draw(now) {
+  const step = calm ? 1e9 : min(50, now - before), lag = min(1, step/50)
+  before = now
+  if (!calm) clock = now
+  const last = scenes.length - 1, goal = min(last, scrollY/(H + 56))
+  p ??= max(0, goal - 1)
+  const pace = step/2400*max(1, 1.5*abs(goal - p))
+  p += max(-pace, min(pace, goal - p))
+  const k = min(p | 0, last - 1), next = p > k ? k + 1 : k
+  const from = lay(k), to = next > k ? lay(next) : from
+  type.forEach((t, i) => {
+    const beat = i/type.length*12, late = ((beat | 0) + (beat%1)**3)/12
+    const u = ((p - k)*2 - late)*1.3, e = ease(u), f = ease(u - .3)
+    const [a, b, c] = from[i], [d, g, h] = to[i]
+    const x = a + (d - a)*e, y = b + (g - b)*f, size = c + (h - c)*f
+    if (!(abs(x - t.x) < W*.6)) t.x = x, t.y = y, t.size = size
+    t.x += (x - t.x)*lag, t.y += (y - t.y)*lag
+    t.size += (size - t.size)*lag
+    // Small type grows under your finger.
+    const near = max(0, 1 - hypot(t.x - mx, t.y - my)/110)**2
+    const lens = 1 + near*max(0, min(2, 20/t.size - 1))
+    const red = scenes[k].own.has(t)*(1 - e) + scenes[next].own.has(t)*e
+    data.set([mx + (t.x - mx)*lens, my + (t.y - my)*lens,
+      t.size*lens, t.n + red*.9], i*4)
+  })
+  gl.bufferData(34962, data, 35048)
+  gl.clear(16384)
+  gl.drawArraysInstanced(5, 0, 4, type.length)
+  Object.assign(me, { sorts: type, scenes, data, p })
+  if (me.isConnected) requestAnimationFrame(draw)
+}
+onpointermove = onpointerdown = e => {
+  mx = e.clientX, my = e.clientY
+}
+onpointercancel = () => mx = -999
+
+// The press. Each one is a square with a letter on it.
+// WebGL has long names for these. I can’t afford them.
+const gl = canvas.getContext("webgl2"), ink = gl.createProgram()
+function plate(kind, code) {
+  const s = gl.createShader(kind)
+  gl.shaderSource(s, "#version 300 es\nprecision highp float;" + code)
+  gl.compileShader(s)
+  gl.attachShader(ink, s)
+}
+plate(35633, `in vec4 a; out vec2 at, how; void main() {
+  vec2 q = vec2(gl_VertexID%2, gl_VertexID/2);
+  vec2 xy = a.xy + (q - vec2(.5, .69))*a.z*1.78;
+  xy = xy/vec2(${W/2}, ${H/2 + 28}) - 1.;
+    gl_Position = vec4(xy.x, -xy.y, 0, 1);
+  at = (vec2(int(a.w)%16, int(a.w)/16) + q)/16.;
+  how = vec2(fract(a.w)/.9, max(1., a.z*float(${dpr})/72.));
+}`)
+plate(35632, `in vec2 at, how; uniform sampler2D t; out vec4 o;
+void main() {
+  float a = (texture(t, at, -.7).a - .5)*how.y + .5;
+  vec3 color = mix(vec3(.09, .07, .05), vec3(.7, .03, .14), how.x);
+  o = vec4(color, 1)*clamp(a, 0., 1.);
+}`)
+
+Promise.all([poster.decode(), ...["500", "italic 500", "900"].map(face =>
+  document.fonts.load(face + " 9px Type", source))]).then(() => {
+  const kinds = [...new Set(type.map(t => t.face + t.c))].sort()
+  const done = {}
+  pen.textAlign = "center"
+  for (const t of type) {
+    const n = t.n = kinds.indexOf(t.face + t.c)
+    pen.font = t.face + "500 72px Type"
+    t.w = pen.measureText(t.c).width/72
+    if (!done[n]) pen.fillText(t.c, n%16*128 + 64, (n >> 4)*128 + 88)
+    done[n] = 1
+  }
+  pen.font = "500 72px Type"
+  canvas.width = W*dpr, canvas.height = (H + 56)*dpr
+  gl.viewport(0, 0, canvas.width, canvas.height)
+  gl.linkProgram(ink)
+  gl.useProgram(ink)
+  gl.bindTexture(3553, gl.createTexture())
+  gl.texImage2D(3553, 0, 6408, 6408, 5121, pen.canvas)
+  gl.generateMipmap(3553)
+  gl.texParameteri(3553, 10241, 9987)
+  gl.bindBuffer(34962, gl.createBuffer())
+  gl.enableVertexAttribArray(0)
+  gl.vertexAttribPointer(0, 4, 5126, false, 0, 0)
+  gl.vertexAttribDivisor(0, 1)
+  gl.enable(3042)
+  gl.blendFunc(1, 771)
+  scenes = [program, hello, june, slides, sovereign, police, mirzapur,
+    copverse, film, machines, write, program]
+  if (!fine) scenes = [program, down]
+  for (const s of scenes) s.own = new Set(span(source.indexOf(s), "" + s))
+  requestAnimationFrame(draw)
+})
+// Please leave the 1 alone.
+const fine = 1 } // p.s. Prod is fine, trust me.</script>
+<script>
+{
+const $ = id => document.getElementById(id), root = document.documentElement
+const canvas = document.querySelector("canvas"), over = document.querySelector(".over"), ring = document.querySelector(".ring")
+const names = ["program", "hello", "june", "slides", "sovereign", "police", "mirzapur", "copverse", "film", "machines", "write", "home"]
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches
+const coarse = matchMedia("(pointer: coarse)").matches
+const original = $("core").text
+let source = original
+$("listing").textContent = original
+
+// Same rule as the program, written a second time so the count is a real check.
+const cut = text => text.match(/\P{M}(\p{M}|(?<=\u09CD|\u094D)\p{L})*/gu) ?? []
+
+/* stops */
+const stops = document.querySelector(".stops")
+stops.innerHTML = "<i></i>".repeat(names.length)
+let tallness = 0
+function measure() {
+  tallness = canvas.clientHeight
+  for (const i of stops.children) i.style.height = tallness + "px"
+}
+measure()
+const here = () => Math.round(scrollY / tallness)
+const go = k => scrollTo({ top: Math.max(0, Math.min(names.length - 1, k)) * tallness, behavior: "instant" })
+const shown = () => root.classList.contains("show")
+
+/* run the program, again and again */
+function run(text) {
+  broke.length = 0
+  $("core").remove()
+  const script = document.createElement("script")
+  script.id = "core"
+  script.text = source = text
+  document.body.append(script)
+}
+let shape = innerWidth + "x" + canvas.clientHeight, wait
+addEventListener("resize", () => {
+  clearTimeout(wait)
+  wait = setTimeout(() => {
+    const next = innerWidth + "x" + canvas.clientHeight
+    if (!shown() || next == shape) return
+    const k = Math.round(scrollY / tallness)
+    shape = next, measure(), go(k), run(source)
+  }, 250)
+})
+
+/* two ways to read the page */
+function show(yes, k) {
+  if (yes == shown()) return
+  root.classList.toggle("show", yes)
+  if (yes) { measure(); go(k ?? last); run(source) }
+  else { last = here(); $("core").remove(); const s = document.createElement("script"); s.id = "core"; s.type = "text/plain"; s.text = source; document.body.append(s); scrollTo(0, 0); $("text").focus({ preventScroll: true }) }
+}
+let last = 0, seen = -1
+// No WebGL, or a browser too old for the program: the plain version stands alone.
+function stuck() { show(false); for (const b of document.querySelectorAll("[data-do=show]")) b.hidden = true }
+
+/* links, laid over the words the program has set */
+const links = {
+  hello: [["Hear it", sayName]],
+  slides: [["slidesgpt.com", "https://slidesgpt.com"]],
+  police: [["Moneycontrol", "https://www.moneycontrol.com/news/india/bengaluru-police-roll-out-ai-enabled-emergency-helpline-namma-112-adds-10-languages-including-spanish-french-13903333.html"]],
+  mirzapur: [["Grand EMVIE Award 2025", "https://theadvertisingclub.net/award/emvies-2025-results/"]],
+  copverse: [["MMA Smarties Gold", "https://www.interactiveavenues.com/insights/interactive-avenues-wins-digital-agency-of-the-year-at-mma-smarties-india/index.html"]],
+  film: [["Remotion", "https://remotion.dev"]],
+  write: [["hey@pranava.dev", "mailto:hey@pranava.dev"], ["@thecmdrunner", "https://x.com/thecmdrunner"], ["GitHub", "https://github.com/thecmdrunner"], ["LinkedIn", "https://linkedin.com/in/pranavk7"]],
+}
+let placed = []
+function clearLinks() { for (const a of placed) a.remove(); placed = [] }
+function placeLinks(k) {
+  clearLinks()
+  const core = $("core"), name = names[k]
+  if (!links[name] || core.scenes.length < names.length) return
+  const from = source.indexOf("function " + name + "(")
+  for (const [text, to] of links[name]) {
+    const at = source.indexOf(text, from), i = core.sorts.findIndex(t => t.at == at)
+    if (at < 0 || i < 0) continue
+    const rows = []
+    for (let n = i; core.sorts[n]?.at < at + text.length; n++) {
+      const t = core.sorts[n], half = t.w * t.size / 2, row = rows.at(-1)
+      if (row && Math.abs(row.y - t.y) < 4) row.right = t.x + half
+      else rows.push({ left: t.x - half, right: t.x + half, y: t.y, size: t.size })
+    }
+    const left = Math.min(...rows.map(r => r.left)), right = Math.max(...rows.map(r => r.right))
+    const top = rows[0].y - rows[0].size * .33 - 22, bottom = rows.at(-1).y - rows[0].size * .33 + 22
+    const el = document.createElement(typeof to == "string" ? "a" : "button")
+    if (typeof to == "string") { el.href = to; el.target = "_blank"; el.rel = "noopener" } else el.onclick = to
+    el.setAttribute("aria-label", text)
+    el.style.cssText = `left:${left - 4}px;top:${top}px;width:${right - left + 8}px;height:${bottom - top}px`
+    for (const r of rows) {
+      const line = document.createElement("span")
+      line.style.cssText = `left:${r.left - left + 4}px;width:${r.right - r.left}px;top:${r.y - top + 1}px`
+      el.append(line)
+    }
+    over.append(el), placed.push(el)
+  }
+}
+
+/* the count: read what the graphics card was given and tally it */
+const comma = n => n.toLocaleString("en-US")
+function audit() {
+  const core = $("core"), n = core.sorts.length, gl = canvas.getContext("webgl2")
+  const drawn = new Float32Array(n * 4)
+  gl.getBufferSubData(gl.ARRAY_BUFFER, 0, drawn)
+  const kind = []
+  for (const t of core.sorts) kind[t.n] ??= t.c
+  const want = {}, all = cut($("core").text)
+  for (const c of all) want[c] = (want[c] ?? 0) + 1
+  let good = 0, extra = 0
+  for (let i = 0; i < n; i++) {
+    const [x, y, size, code] = drawn.subarray(i * 4, i * 4 + 4), c = kind[Math.floor(code)]
+    if (!(want[c]-- > 0)) extra++
+    else if (size > 0 && x >= 0 && x <= innerWidth && y >= 0 && y - size * .4 <= tallness) good++
+  }
+  $("count").innerHTML = `${comma(good)} of ${comma(all.length)}<span class="wide"> characters on screen</span>${extra ? `, ${extra} extra` : ""}. <span class="hint">${coarse ? "Tap" : "Click"} one to follow it.</span>`
+  return { good, extra, total: all.length }
+}
+
+/* pick a character, follow it, change it */
+let held = -1, changed = false
+/* the lens settles on a letter, never on the gap between two columns */
+function nearest(x, y) {
+  let best = [x, y], close = Infinity
+  for (const t of $("core").sorts) {
+    if (t.c <= " ") continue
+    const away = Math.hypot(t.x - x, (t.y - t.size/4 - y)*1.5)
+    if (away < close) close = away, best = [t.x, t.y]
+  }
+  return best
+}
+function pick(x, y) {
+  const core = $("core"), d = core.data
+  if (!d) return
+  let best = -1, close = 90
+  for (let i = 0; i < core.sorts.length; i++) {
+    if (core.sorts[i].c <= " ") continue
+    const size = d[i * 4 + 2], away = Math.max(0, Math.hypot(d[i * 4] - x, d[i * 4 + 1] - size * .33 - y) - size * .2)
+    if (away < close) close = away, best = i
+  }
+  if (best >= 0) hold(best)
+}
+function place(i) {
+  const before = $("core").text.slice(0, $("core").sorts[i].at).split("\n")
+  return `line ${before.length}<span class="wide">, column ${cut(before.at(-1)).length + 1}</span>`
+}
+const safe = c => c.replace(/[&<>]/g, x => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[x])
+function hold(i) {
+  held = i
+  panel(`<b>${safe($("core").sorts[i].c)}</b> from ${place(i)}`)
+}
+function panel(html, bad) {
+  $("about").innerHTML = html
+  $("held").classList.toggle("bad", !!bad)
+  $("held").hidden = false, $("bar").hidden = true
+  $("swap").hidden = !!bad || held < 0, $("undo").hidden = !changed, $("drop").hidden = !!bad
+  $("letter").value = ""
+}
+function drop() {
+  held = -1, ring.hidden = true
+  $("held").hidden = !changed, $("bar").hidden = changed
+  if (changed) panel("This is your version now."), $("drop").hidden = true
+}
+function swap(c) {
+  const t = $("core").sorts?.[held]
+  c = cut(c)[0]
+  if (!t || !c || c == t.c) return
+  const was = t.c, i = held, where = place(i)
+  changed = true
+  run(source.slice(0, t.at) + c + source.slice(t.at + was.length))
+  if (!broke.length) held = i, panel(`<b>${safe(was)}</b> is now <b>${safe(c)}</b><span class="wide">, ${where}. It still runs.</span>`)
+}
+window.onbroke = message => {
+  if (!changed) { if (!$("core").data) stuck(); return }
+  held = -1, ring.hidden = true, clearLinks()
+  panel(`That stopped it. ${safe(message.replace(/^Uncaught (Error: )?/, "").replace(/Failed to execute '.*?' on '.*?': /, ""))}`, true)
+}
+$("undo").onclick = () => { changed = false; run(original); drop() }
+$("drop").onclick = drop
+$("letter").oninput = e => { if (!e.isComposing && e.target.value.trim()) swap(e.target.value.trim()) }
+$("letter").addEventListener("compositionend", e => { if (e.target.value.trim()) swap(e.target.value.trim()) })
+
+/* hands */
+const point = (x, y) => dispatchEvent(new PointerEvent("pointermove", { clientX: x, clientY: y }))
+for (const type of ["pointerdown", "pointermove"])
+  addEventListener(type, e => { if (e.isTrusted && e.pointerType != "mouse") e.stopImmediatePropagation() }, true)
+document.addEventListener("pointerleave", e => { if (e.pointerType == "mouse") point(-999, 0) })
+let finger = null
+canvas.addEventListener("touchstart", e => {
+  const { clientX: x, clientY: y } = e.touches[0]
+  clearTimeout(finger?.timer)
+  if (e.touches.length > 1) return finger = null
+  const f = finger = { x, y, lens: false }
+  f.timer = setTimeout(() => { f.lens = true; point(...nearest(f.x, f.y - 64)) }, 180)
+}, { passive: true })
+canvas.addEventListener("touchmove", e => {
+  if (!finger) return
+  const { clientX: x, clientY: y } = e.touches[0]
+  if (finger.lens) { e.preventDefault(); finger.x = x, finger.y = y; point(...nearest(x, y - 64)) }
+  else if (Math.hypot(x - finger.x, y - finger.y) > 8) clearTimeout(finger.timer), finger = null
+}, { passive: false })
+canvas.addEventListener("touchend", e => {
+  if (!finger) return
+  clearTimeout(finger.timer), e.preventDefault()
+  const at = finger.lens ? nearest(finger.x, finger.y - 64) : [finger.x, finger.y]
+  pick(...at), point(...at), finger = null
+})
+canvas.addEventListener("touchcancel", () => { clearTimeout(finger?.timer); finger = null })
+canvas.addEventListener("click", e => pick(e.clientX, e.clientY))
+canvas.addEventListener("contextmenu", e => { if (coarse) e.preventDefault() })
+// One flick of the wheel, one scene. Inertia does not count as a second flick.
+let push = 0, lastPush = 0, lastGo = 0, lastWheel = 0
+addEventListener("wheel", e => {
+  if (!shown() || e.ctrlKey) return
+  e.preventDefault()
+  const now = performance.now(), size = Math.abs(e.deltaY)
+  if (now - lastWheel > 160) push = 0, lastPush = 0
+  const fresh = size >= lastPush
+  lastWheel = now, lastPush = size
+  if (now - lastGo < 650 || !fresh) return
+  push += e.deltaMode ? e.deltaY * 30 : e.deltaY
+  if (Math.abs(push) > 30) go(here() + Math.sign(push)), push = 0, lastGo = now
+}, { passive: false })
+addEventListener("keydown", e => {
+  if (!shown() || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.("input")) return
+  const step = { ArrowDown: 1, PageDown: 1, ArrowRight: 1, ArrowUp: -1, PageUp: -1, ArrowLeft: -1, Home: -99, End: 99 }[e.key]
+    ?? (e.key == " " && !e.target.closest?.("button, a") ? (e.shiftKey ? -1 : 1) : 0)
+  if (step) { e.preventDefault(); go(here() + step) }
+  else if (e.key == "Escape") changed ? $("undo").click() : drop()
+  else if (e.key.length == 1 && e.key != " " && held >= 0) { e.preventDefault(); swap(e.key) }
+})
+addEventListener("click", e => {
+  const what = e.target.closest?.("[data-do]")?.dataset.do
+  if (what == "text") show(false)
+  if (what == "show") show(true)
+  if (what == "name") sayName()
+  if (what == "sound") sound(e.target)
+})
+
+/* sound: a wooden tick as each group lands */
+let audio, noise, name
+function sayName() { (name ??= new Audio("name.mp3")).currentTime = 0; name.play().catch(() => {}) }
+function sound(button) {
+  if (!audio) {
+    audio = new AudioContext()
+    noise = audio.createBuffer(1, audio.sampleRate / 4, audio.sampleRate)
+    const d = noise.getChannelData(0)
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
+  } else audio.state == "running" ? audio.suspend() : audio.resume()
+  const on = button.getAttribute("aria-pressed") != "true"
+  button.setAttribute("aria-pressed", on), button.textContent = on ? "Sound off" : "Sound"
+  if (on) setTimeout(() => [0, 1, 2].forEach(i => tick(i * .09, .5, i * 3)), 60)
+}
+function tick(delay, loud, beat) {
+  if (audio?.state != "running") return
+  const at = audio.currentTime + delay
+  for (let i = 0; i < 4; i++) {
+    const t = at + i * (.008 + Math.random() * .014)
+    const hiss = audio.createBufferSource(), band = audio.createBiquadFilter(), level = audio.createGain()
+    hiss.buffer = noise, band.type = "bandpass", band.Q.value = 7
+    band.frequency.value = 900 + 130 * (beat % 12) + Math.random() * 500
+    level.gain.setValueAtTime(loud * (i ? .35 : .8), t)
+    level.gain.exponentialRampToValueAtTime(.001, t + .045)
+    hiss.connect(band).connect(level).connect(audio.destination)
+    hiss.start(t, Math.random() * .1, .07)
+  }
+  const wood = audio.createOscillator(), level = audio.createGain()
+  wood.frequency.setValueAtTime(190 + 9 * (beat % 12), at), wood.frequency.exponentialRampToValueAtTime(90, at + .06)
+  level.gain.setValueAtTime(loud * .3, at), level.gain.exponentialRampToValueAtTime(.001, at + .09)
+  wood.connect(level).connect(audio.destination), wood.start(at), wood.stop(at + .1)
+}
+
+/* watch the program from outside */
+let rest = 0, was = 0, checked = 0
+function watch(now) {
+  requestAnimationFrame(watch)
+  const core = $("core"), p = core?.p
+  if (!shown() || p == null) return
+  const k = Math.round(p), still = Math.abs(p - k) < .003 && k == here() || core.scenes.length < 3 && p == 1
+  if (!still) { rest = now; if (seen >= 0) clearLinks(), seen = -1; over.classList.add("moving") }
+  else if (seen != k && now - rest > (calm ? 60 : 450)) {
+    seen = last = k
+    placeLinks(k), window.__audit = audit()
+    if (calm) canvas.animate([{ opacity: 0 }, { opacity: 1 }], 220)
+  }
+  const a = Math.floor(was * 24), b = Math.floor(p * 24)
+  if (a != b && Math.abs(p - was) < .3) tick(0, b % 24 > 11 ? .55 : .16, b)
+  was = p
+  if (held >= 0 && core.data) {
+    const [x, y, size] = core.data.subarray(held * 4, held * 4 + 3), wide = Math.max(1, size / 26)
+    ring.hidden = false
+    ring.style.transform = `translate(${x}px,${y - size * .33}px) scale(${wide})`
+    ring.style.borderWidth = 2.5 / wide + "px"
+  }
+}
+requestAnimationFrame(watch)
+
+/* the plain version keeps time too */
+function plainClock() {
+  const ist = new Date(Date.now() + 198e5), h = ist.getUTCHours(), m = String(ist.getUTCMinutes()).padStart(2, "0")
+  const aside = h > 22 || h < 6 ? "so I’m either asleep or shouldn’t be awake." : h < 10 ? "probably starting the day with coffee." : h < 19 ? "probably at my desk shipping something." : "winding down or still at the keyboard."
+  $("now").textContent = `It’s ${h % 12 || 12}:${m} ${h < 12 ? "am" : "pm"} here right now, ${aside}`
+  const days = Math.max(0, Math.floor((Date.UTC(2027, 4, 31, 18, 30) - Date.now()) / 864e5))
+  $("left").textContent = `${days} days to go.`
+}
+plainClock(), setInterval(plainClock, 5000)
+
+window.__world = { names: [...names, "text"], goto(name) { if (name == "text") return show(false); show(true); go(names.indexOf(name)) } }
+if (names.includes(location.hash.slice(1))) go(names.indexOf(location.hash.slice(1)))
+if (broke.length) stuck()
+}
+</script>
+</body>
+</html>

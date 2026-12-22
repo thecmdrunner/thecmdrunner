@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pranav, below the surface</title>
+<meta name="claude:search" content="Pranav's intro page as one long dive. You steer a small submersible down an undersea cable, from a laptop in a boat at the surface to the machines on the seabed. His projects sit at the depths that suit them, and your lamp brings back their colour. It ends back at the surface, with how to write to him.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#062a38">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23042a38'/%3E%3Cpath d='M16 0v17' stroke='%23eaf4f2' stroke-width='2'/%3E%3Ccircle cx='16' cy='20' r='6' fill='%23ffc458'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..700&family=Newsreader:ital,opsz,wght@1,6..72,400..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500&family=Anek+Gujarati:wght@500&family=Anek+Odia:wght@500&family=Anek+Devanagari:wght@500&family=Noto+Kufi+Arabic:wght@500&text=%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%AA%97%E0%AB%81%E0%AA%9C%E0%AA%B0%E0%AA%BE%E0%AA%A4%E0%AB%80%E0%AC%93%E0%AC%A1%E0%AC%BC%E0%AC%BF%E0%AC%86%E0%AD%9C%E0%A6%AE%E0%A6%A3%E0%A6%BF%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A7%80%E0%A4%95%E0%A4%B6%E0%A5%8D%E0%A4%AE%E0%A5%80%E0%A4%B0%E0%A5%80%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A4%BF%E0%A6%85%E0%A6%B8%E0%A6%AE%E0%A7%80%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A7%9F%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#write">Skip to writing to me</a>
+
+<header class="bar">
+  <a class="mark" href="#surface">Pranav</a>
+  <button class="depth" type="button" aria-expanded="false" aria-controls="line"><b id="depth">0 m</b><span class="sr"> down. All stops</span><svg viewBox="0 0 12 8" width="11" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  <div class="tools">
+    <button id="lamp" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" width="21" aria-hidden="true"><path d="M4 9.5h5l4-3.5v12l-4-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path class="rays" d="M16.5 12H21M16 8.2l3.8-2.4M16 15.8l3.8 2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Lamp on</span></button>
+    <button id="sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path class="on" d="M15.5 9c1.6 1.8 1.6 4.2 0 6M18.2 6.8c2.8 3 2.8 7.4 0 10.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="off" d="m16 9.5 5 5m0-5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Sound off</span></button>
+  </div>
+</header>
+
+<nav id="line" aria-label="Stops on the dive"><ol></ol></nav>
+
+<main id="dive">
+  <section class="stop" id="surface" data-label="Surface">
+    <div class="copy">
+      <div class="above">
+        <h1>Hi, I&rsquo;m Pranav.
+          <button type="button" class="say" id="say" aria-label="Play how to pronounce Pranav"><svg viewBox="0 0 14 14" width="15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 5.2h2.6l3-2.5v8.6l-3-2.5H2z"/><path d="M10 4.6c1.1 1.3 1.1 3.5 0 4.8"/></svg><span>hear it</span></button>
+        </h1>
+        <p class="lede">I build software that runs in production,</p>
+      </div>
+      <div class="below">
+        <p class="lede">and the bare metal it runs on.</p>
+        <p>I&rsquo;ve scaled products beyond $4M and 50K MAU.</p>
+        <p>I live in Bengaluru. <span id="clock">Usually at my desk shipping something.</span></p>
+        <p class="sea">The city has no sea, so I borrowed one. The light on it is Bengaluru&rsquo;s, right now.</p>
+      </div>
+      <a class="go" href="#slidesgpt">Scroll to dive<svg viewBox="0 0 14 40" width="12" aria-hidden="true"><path d="M7 0v37M1.5 31.5 7 37.5l5.500-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </section>
+
+  <section class="stop" id="slidesgpt" data-label="SlidesGPT">
+    <div class="copy">
+      <h2><a href="https://slidesgpt.com" target="_blank" rel="noopener"><img src="assets/slidesgpt-logo.png" width="1200" height="322" alt="SlidesGPT"></a></h2>
+      <p>Top AI presentation maker in the ChatGPT and Claude Store. 5M+ users generated 10M+ decks.</p>
+      <p class="sea">One fish is a thousand users, so this is five thousand fish. Touch the shoal.</p>
+      <p class="acts"><button type="button" data-act="slidesgpt">Make the next slide</button><a href="https://slidesgpt.com" target="_blank" rel="noopener">slidesgpt.com</a></p>
+    </div>
+  </section>
+
+  <section class="stop" id="mirzapur" data-label="Mirzapur S3">
+    <div class="copy">
+      <h2>Mirzapur S3</h2>
+      <p>300K+ users on Mirzapur Season 3 AI campaign for Amazon Prime Video. Crossed $500K+. Won the Grand EMVIE Award 2025.</p>
+      <p>Fans messaged WhatsApp to interact with Guddu Bhaiyya and receive personalized AI videos and memes.</p>
+      <p class="sea">Three hundred fish. The sea takes red first, so all this looks blue until you light it.</p>
+      <p class="acts"><a href="https://theadvertisingclub.net/award/emvies-2025-results/" target="_blank" rel="noopener">25th EMVIE Awards 2025</a></p>
+    </div>
+  </section>
+
+  <section class="stop" id="copverse" data-label="The Copverse">
+    <div class="copy">
+      <h2>Join The Copverse</h2>
+      <p>Amazon Prime Video India AI campaign for Indian Police Force. 20K users, sole engineer, MMA Smarties Gold.</p>
+      <p class="sea">Twenty fish. They fall in behind your lamp.</p>
+      <p class="acts"><button type="button" data-act="copverse" data-alt="Headlights off">Headlights on</button><a href="https://www.interactiveavenues.com/insights/interactive-avenues-wins-digital-agency-of-the-year-at-mma-smarties-india/index.html" target="_blank" rel="noopener">MMA Smarties Gold</a></p>
+    </div>
+  </section>
+
+  <section class="stop" id="namma" data-label="Namma 112">
+    <div class="copy">
+      <h2>Bengaluru Police 112</h2>
+      <p>AI voice agents for the Namma 112 emergency helpline, answering in 10 languages.</p>
+      <p class="sea">Ten lights, ten languages, one line that answers. Touch any of them.</p>
+      <p class="acts"><a href="https://www.moneycontrol.com/news/india/bengaluru-police-roll-out-ai-enabled-emergency-helpline-namma-112-adds-10-languages-including-spanish-french-13903333.html" target="_blank" rel="noopener">Read it on Moneycontrol</a></p>
+    </div>
+    <ul class="voices" aria-label="Languages"></ul>
+  </section>
+
+  <section class="stop" id="pipeline" data-label="Video pipeline">
+    <div class="copy">
+      <h2>Autonomous YouTube Channel Pipeline</h2>
+      <p>Automated viral videos AI, built on <a href="https://remotion.dev" target="_blank" rel="noopener">Remotion</a>. Acquired for $50K.</p>
+      <p class="sea">A siphonophore is a string of small animals that each do one job and live as one. This one does script, voiceover, captions, render.</p>
+      <p class="acts"><button type="button" data-act="pipeline">Send a video through</button></p>
+    </div>
+  </section>
+
+  <section class="stop" id="dark" data-label="Last light">
+    <div class="copy">
+      <h2 class="sea">That was the last of the sunlight.</h2>
+      <p>From here down you only see what you point the lamp at.</p>
+      <p class="sea hint">Something out here is shy of it.</p>
+    </div>
+  </section>
+
+  <section class="stop" id="government" data-label="Withheld">
+    <div class="copy">
+      <h2>Sovereign AI for the Indian Government.</h2>
+    </div>
+  </section>
+
+  <section class="stop" id="machines" data-label="My machines">
+    <div class="copy">
+      <h2>My machines</h2>
+      <p>Everything starts at the laptop and ends up on one of the always-on machines.</p>
+      <dl>
+        <div><dt>MacBook Pro 16&Prime;</dt><dd>I can close my laptop and my agents still keep running.</dd></div>
+        <div><dt>iPhone</dt><dd>Walkie-talkie / dispatch.</dd></div>
+        <div><dt>iPad</dt><dd>When I&rsquo;m at a cafe.</dd></div>
+      </dl>
+      <p class="sea">Those three stayed up in the boat. Follow the cable to the rest.</p>
+    </div>
+  </section>
+
+  <section class="stop" id="workstation" data-label="Workstation">
+    <div class="copy">
+      <h2>Workstation</h2>
+      <p>12 cores, 64 GB RAM. Runs Proxmox, <a href="https://github.com/thecmdrunner/vfio-gpu-configs" target="_blank" rel="noopener">VFIO passthrough GPUs to VMs</a>.</p>
+      <p class="acts"><button type="button" data-act="workstation">Spin the fan</button><output id="rpm"></output></p>
+    </div>
+  </section>
+
+  <section class="stop" id="pi" data-label="Raspberry Pi 5">
+    <div class="copy">
+      <h2>Raspberry Pi 5</h2>
+      <p id="pinote" role="status">Home server in a mini PC case. Try the power button.</p>
+      <p class="acts"><button type="button" data-act="pi">Power</button></p>
+    </div>
+  </section>
+
+  <section class="stop" id="hetzner" data-label="Hetzner">
+    <div class="copy">
+      <h2>Hetzner</h2>
+      <p>8 vCPU &middot; 16 GB RAM &middot; Fedora</p>
+      <p>One slice of this rack is mine.</p>
+      <p class="acts"><button type="button" data-act="hetzner" data-alt="Slide it back">Slide it out</button></p>
+    </div>
+  </section>
+
+  <section class="stop" id="june" data-label="June 2027">
+    <div class="copy">
+      <h2 class="count"><b id="days">000</b> <span>days to 1 June 2027</span></h2>
+      <p class="tick" id="hms" aria-hidden="true">00:00:00</p>
+      <p>Ask me in person.</p>
+    </div>
+  </section>
+
+  <section class="stop" id="write" data-label="Write to me">
+    <div class="copy">
+      <div class="above">
+        <h2>Write to me</h2>
+        <p>If any of this is useful to you, I&rsquo;d like to hear about it. Email is best.</p>
+        <a class="mail" href="mailto:hey@pranava.dev" target="_blank" rel="noopener">hey@pranava.dev</a>
+      </div>
+      <div class="below">
+        <p class="links"><a href="https://x.com/thecmdrunner" target="_blank" rel="noopener">@thecmdrunner on X</a><a href="https://github.com/thecmdrunner" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/pranavk7" target="_blank" rel="noopener">LinkedIn</a></p>
+        <p class="ps"><span>p.s.</span> Prod is fine, trust me.</p>
+        <p class="acts"><button type="button" data-act="write" data-alt="Open the laptop">Close the laptop</button><a href="#surface">Dive again</a></p>
+        <p class="sea" id="agents" role="status"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="veil" aria-hidden="true"></div>
+<audio id="name" src="assets/name-pronounce.mp3" preload="none"></audio>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

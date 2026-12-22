@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pranav, heard</title>
+<meta name="claude:search" content="Pranav's intro page as one three-minute piece of music. Every thread on screen is the measured frequency content of the track, and the track was composed so that its spectrogram spells the page. Drag to read it, strum the threads to add notes, type a line and hear it, or open the page on a second phone and let it listen.">
+<meta name="description" content="Pranav's intro page, composed as a piece of music whose spectrogram spells the page.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#edb02a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23edb02a'/%3E%3Cpath d='M5 8h22M5 13h15M5 18h15M5 23h6' stroke='%2310231e' stroke-width='3.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400..700;1,400..600&family=Sofia+Sans+Extra+Condensed:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>if (location.hash !== "#text" && document.createElement("canvas").getContext("webgl2")) document.documentElement.classList.add("music")</script>
+<link rel="modulepreload" href="analysis.js"><link rel="modulepreload" href="cloth.js">
+</head>
+<body>
+<div id="world" hidden>
+  <canvas id="cloth" aria-hidden="true"></canvas>
+  <div id="stage" tabindex="0" role="slider" aria-label="Position in the track. Arrow keys move, space plays, letters A to L pluck a thread." aria-valuemin="0" aria-valuemax="175" aria-valuenow="0">
+    <div id="axis" aria-hidden="true"></div>
+    <div id="words"></div>
+    <div id="tag" aria-hidden="true"></div>
+  </div>
+
+  <main id="verses">
+    <section data-verse="hello">
+      <div><h1>Hi, I’m Pranav.</h1>
+      <p>I build software that runs in production, and the bare metal it runs on. I’ve scaled products beyond $4M and 50K MAU.</p></div>
+      <div class="side"><p>This page is a piece of music. Every thread is its sound, measured. Drag to read. Strum to join in.</p>
+      <p class="go"><button class="big" data-do="loud">Play it out loud</button><button class="quiet wide" data-do="silent">Play it silently</button><button class="quiet narrow" data-do="listen">Listen instead</button></p></div>
+    </section>
+    <section data-verse="here">
+      <div><h2>I live in Bengaluru.</h2>
+      <p>It’s <time data-clock></time> here right now, <span data-aside></span></p></div>
+      <div class="side"><p>The clock is in the sound too. It’s mixed into the track again every minute.</p></div>
+    </section>
+    <section data-verse="june-2027">
+      <div><h2>Reveal in June 2027.</h2><p><span data-days></span> Ask me in person.</p></div>
+      <div class="side"><p data-june>One line climbs towards a note and stops short. It stops a little higher every day.</p></div>
+    </section>
+    <section data-verse="slidesgpt">
+      <div><h2><a href="https://slidesgpt.com" target="_blank" rel="noopener">SlidesGPT</a></h2>
+      <p>Top AI presentation maker in the ChatGPT and Claude Store. 5M+ users generated 10M+ decks.</p></div>
+      <div class="side"><p>Each slide is a chord held for one bar.</p></div>
+    </section>
+    <section data-verse="government">
+      <div><h2>Sovereign AI for the Indian Government.</h2></div>
+      <div class="side"><p>Two bars of rest. All that’s left is hiss, and anything you play here stays silent too.</p></div>
+    </section>
+    <section data-verse="namma-112">
+      <div><h2>Bengaluru Police 112</h2>
+      <p>AI voice agents for the Namma 112 emergency helpline, answering in 10 languages. <a href="https://www.moneycontrol.com/news/india/bengaluru-police-roll-out-ai-enabled-emergency-helpline-namma-112-adds-10-languages-including-spanish-french-13903333.html" target="_blank" rel="noopener">Moneycontrol</a></p></div>
+      <div class="side"><p>One phrase, answered by ten different voices.</p></div>
+    </section>
+    <section data-verse="mirzapur">
+      <div><h2>Mirzapur S3</h2>
+      <p>300K+ users on Mirzapur Season 3 AI campaign for Amazon Prime Video. Crossed $500K+. Won the <a href="https://theadvertisingclub.net/award/emvies-2025-results/" target="_blank" rel="noopener">Grand EMVIE Award 2025</a>.</p></div>
+      <div class="side"><p>Three frames of film. The portraits are the campaign poster, played as breath.</p></div>
+    </section>
+    <section data-verse="copverse">
+      <div><h2>Join The Copverse</h2>
+      <p>Amazon Prime Video India AI campaign for Indian Police Force. 20K users, sole engineer, <a href="https://www.interactiveavenues.com/insights/interactive-avenues-wins-digital-agency-of-the-year-at-mma-smarties-india/index.html" target="_blank" rel="noopener">MMA Smarties Gold</a>.</p></div>
+      <div class="side"><p>One line on its own. Then the others join it.</p></div>
+    </section>
+    <section data-verse="pipeline">
+      <div><h2>Autonomous YouTube Channel Pipeline</h2>
+      <p>Automated viral videos AI, built on <a href="https://remotion.dev" target="_blank" rel="noopener">Remotion</a>. Acquired for $50K.</p></div>
+      <div class="side"><p>Four tracks of clips, played twice, exactly the same.</p></div>
+    </section>
+    <section data-verse="machines">
+      <div><h2>My machines</h2>
+      <p>Everything starts at the laptop and ends up on one of the <span class="nb">always-on</span> machines.</p></div>
+      <dl class="side" id="machines">
+        <div data-from="43"><dt>MacBook Pro 16″</dt><dd>I can close my laptop and my agents still keep running.</dd></div>
+        <div data-from="44.7"><dt>Workstation</dt><dd>12 cores, 64 GB RAM. Runs Proxmox.</dd></div>
+        <div data-from="46.4"><dt>Raspberry Pi 5</dt><dd>Home server in a mini PC case. It plays the digits of pi.</dd></div>
+        <div data-from="48"><dt>Hetzner</dt><dd>8 vCPU, 16 GB RAM, Fedora. One slice of this rack is mine.</dd></div>
+        <div data-from="49.05"><dt>iPhone and iPad</dt><dd>Walkie-talkie / dispatch, and when I’m at a cafe.</dd></div>
+      </dl>
+    </section>
+    <section data-verse="write">
+      <div><h2>Write to me</h2>
+      <p>If any of this is useful to you, I’d like to hear about it. Email is best: <a href="mailto:hey@pranava.dev">hey@pranava.dev</a>. I’m also <a href="https://x.com/thecmdrunner" target="_blank" rel="noopener">@thecmdrunner</a> on X, and on <a href="https://github.com/thecmdrunner" target="_blank" rel="noopener">GitHub</a> and <a href="https://linkedin.com/in/pranavk7" target="_blank" rel="noopener">LinkedIn</a>.</p></div>
+      <form class="side" id="line"><label for="yours">Type a line. The track will play it.</label>
+      <span class="field"><input id="yours" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="write to me" enterkeyhint="done"><button>Hear it</button></span>
+      <a id="send" href="mailto:hey@pranava.dev" hidden>Send it as an email too</a></form>
+    </section>
+    <section data-verse="ps">
+      <div><h2>p.s. Prod is fine, trust me.</h2></div>
+      <div class="side"><p>Still here? <a href="mailto:hey@pranava.dev">hey@pranava.dev</a></p><p class="go"><button class="quiet" data-do="again">From the top</button></p></div>
+    </section>
+    <section data-verse="listening">
+      <div><h2 id="ear">Listening.</h2><p>Play this page on another device and hold this one near its speaker. The sound stays on this device and isn’t recorded.</p></div>
+      <div class="side"><p class="go"><button class="big" data-do="unlisten">Stop listening</button></p></div>
+    </section>
+  </main>
+
+  <footer id="bar">
+    <button id="play" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="i-play" d="M7 4.5v15l13-7.5z"/><path class="i-pause" d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></button>
+    <div id="map"><canvas aria-hidden="true"></canvas><i></i>
+      <nav aria-label="Parts of the track"><button data-goto="hello">Hello</button><button data-goto="june-2027">Cool stuff</button><button data-goto="machines">Machines</button><button data-goto="write">Write</button></nav></div>
+    <button id="sound" aria-pressed="false">Sound is off</button>
+    <button id="listen">Listen with this device</button>
+    <a id="totext" href="#text">Just the text</a>
+  </footer>
+  <p id="say" role="status"></p>
+  <button id="undo" hidden>Take my notes out</button>
+</div>
+
+<article id="text">
+  <p id="back" hidden><a href="#">Back to the music</a></p>
+  <h1>Hi, I’m Pranav.</h1>
+  <p>I build software that runs in production, and the bare metal it runs on. I’ve scaled products beyond $4M and 50K MAU.</p>
+  <p>I live in Bengaluru. <span data-ifclock hidden>It’s <time data-clock></time> here right now, <span data-aside></span></span></p>
+  <h2>Cool stuff</h2>
+  <ol>
+    <li><b>Reveal in June 2027.</b> <span data-days></span> Ask me in person.</li>
+    <li><a href="https://slidesgpt.com" target="_blank" rel="noopener">SlidesGPT</a>. Top AI presentation maker in the ChatGPT and Claude Store. 5M+ users generated 10M+ decks.</li>
+    <li><b>Sovereign AI for the Indian Government.</b></li>
+    <li><a href="https://www.moneycontrol.com/news/india/bengaluru-police-roll-out-ai-enabled-emergency-helpline-namma-112-adds-10-languages-including-spanish-french-13903333.html" target="_blank" rel="noopener">Bengaluru Police 112</a>. AI voice agents for the Namma 112 emergency helpline, answering in 10 languages: Bengali, Gujarati, Odia, Manipuri, Kashmiri, Nepali, Assamese, Spanish, French and Arabic.</li>
+    <li><a href="https://theadvertisingclub.net/award/emvies-2025-results/" target="_blank" rel="noopener">Mirzapur S3</a>. 300K+ users on Mirzapur Season 3 AI campaign for Amazon Prime Video. Crossed $500K+. Won the Grand EMVIE Award 2025.</li>
+    <li><a href="https://www.interactiveavenues.com/insights/interactive-avenues-wins-digital-agency-of-the-year-at-mma-smarties-india/index.html" target="_blank" rel="noopener">Join The Copverse</a>. Amazon Prime Video India AI campaign for Indian Police Force. 20K users, sole engineer, MMA Smarties Gold.</li>
+    <li><b>Autonomous YouTube Channel Pipeline</b>. Automated viral videos AI, built on <a href="https://remotion.dev" target="_blank" rel="noopener">Remotion</a>. Acquired for $50K.</li>
+  </ol>
+  <h2>My machines</h2>
+  <p>Everything starts at the laptop and ends up on one of the always-on machines.</p>
+  <ul>
+    <li><b>MacBook Pro 16″</b>. I can close my laptop and my agents still keep running.</li>
+    <li><b>Workstation</b>. 12 cores, 64 GB RAM. Runs Proxmox.</li>
+    <li><b>Raspberry Pi 5</b>. Home server in a mini PC case.</li>
+    <li><b>Hetzner</b>. 8 vCPU, 16 GB RAM, Fedora. One slice of this rack is mine.</li>
+    <li><b>iPhone</b>. Walkie-talkie / dispatch.</li>
+    <li><b>iPad</b>. When I’m at a cafe.</li>
+  </ul>
+  <h2>Write to me</h2>
+  <p>If any of this is useful to you, I’d like to hear about it. Email is best: <a href="mailto:hey@pranava.dev">hey@pranava.dev</a>. I’m also <a href="https://x.com/thecmdrunner" target="_blank" rel="noopener">@thecmdrunner</a> on X, and on <a href="https://github.com/thecmdrunner" target="_blank" rel="noopener">GitHub</a> and <a href="https://linkedin.com/in/pranavk7" target="_blank" rel="noopener">LinkedIn</a>.</p>
+  <p>p.s. Prod is fine, trust me.</p>
+  <h2>How the music works</h2>
+  <p>The track was composed so that a picture of its frequencies spells this page. <a href="heard.mp3">Open the audio file</a> in any spectrogram viewer on a log scale from 60 Hz to 3 kHz and you’ll see the same thing. You can also open this page on a second phone, press Listen, and hold it near the speaker. The script that wrote the track is in <a href="source/compose.py">compose.py</a>.</p>
+</article>
+<script type="module" src="main.js" onerror="document.documentElement.classList.remove('music')"></script>
+</body>
+</html>

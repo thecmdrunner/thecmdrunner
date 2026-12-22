@@ -1,0 +1,31 @@
+// All synthesised. Nothing plays until the sound button is pressed.
+export class Sound {
+  constructor() { this.on = false; }
+  init() {
+    const c = this.c = new (window.AudioContext || window.webkitAudioContext)(); const out = this.out = c.createGain(); out.gain.value = 0; const lim = c.createDynamicsCompressor(); lim.threshold.value = -14; out.connect(lim).connect(c.destination);
+    const n = c.createBuffer(2, c.sampleRate * 3, c.sampleRate); for (let k = 0; k < 2; k++) { const d = n.getChannelData(k); let b = 0; for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; b = b * .97 + w * .03; d[i] = w * .5 + b * 3; } } this.noise = n;
+    const loop = (type, f, q, g) => { const s = c.createBufferSource(); s.buffer = n; s.loop = true; s.loopStart = Math.random(); const fl = c.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const a = c.createGain(); a.gain.value = g; s.connect(fl).connect(a).connect(out); s.start(); return { fl, a }; };
+    this.rain = loop('highpass', 2600, .3, .05); this.wash = loop('bandpass', 620, .5, .09); this.roof = loop('lowpass', 260, .7, .16); this.road = loop('bandpass', 1500, .5, 0);
+    // taps on the canvas hood
+    const drip = () => { if (this.on && !document.hidden) { const t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(320 + Math.random() * 520, t); o.frequency.exponentialRampToValueAtTime(130, t + .05); g.gain.setValueAtTime(.022 * (this.inside ?? 1) * Math.random(), t); g.gain.exponentialRampToValueAtTime(1e-4, t + .07); o.connect(g).connect(out); o.start(t); o.stop(t + .08); } setTimeout(drip, 25 + Math.random() * 120); }; drip();
+    // engine: pulse train through two body resonances
+    const e = this.eng = c.createOscillator(); e.type = 'sawtooth'; e.frequency.value = 24; const e2 = this.eng2 = c.createOscillator(); e2.type = 'square'; e2.frequency.value = 12; const sh = c.createWaveShaper(); sh.curve = Float32Array.from({ length: 257 }, (_, i) => Math.tanh((i / 128 - 1) * 4)); const m = c.createGain(); m.gain.value = .6; const m2 = c.createGain(); m2.gain.value = .5; e.connect(m).connect(sh); e2.connect(m2).connect(sh); const b1 = c.createBiquadFilter(); b1.type = 'bandpass'; b1.frequency.value = 130; b1.Q.value = 1.4; const b2 = this.b2 = c.createBiquadFilter(); b2.type = 'bandpass'; b2.frequency.value = 480; b2.Q.value = 1.2; const eg = this.eg = c.createGain(); eg.gain.value = 0; const bg = c.createGain(); bg.gain.value = .35; sh.connect(b1).connect(eg); sh.connect(b2).connect(bg).connect(eg); eg.connect(out); e.start(); e2.start();
+    // mains hum of tube lights, very quiet
+    const h = c.createOscillator(); h.frequency.value = 100; const hg = this.hum = c.createGain(); hg.gain.value = 0; h.connect(hg).connect(out); h.start();
+  }
+  async toggle() { if (!this.c) this.init(); await this.c.resume(); this.on = !this.on; this.out.gain.linearRampToValueAtTime(this.on ? .9 : 0, this.c.currentTime + .35); return this.on; }
+  update(v, thr, run, inside, hush) { if (!this.c || !this.on) return; this.inside = inside; const t = this.c.currentTime, f = 21 + v * 4.4 + thr * 7, set = (p, x, k = .08) => p.setTargetAtTime(x, t, k); set(this.eng.frequency, f); set(this.eng2.frequency, f / 2); set(this.b2.frequency, 380 + v * 45); set(this.eg.gain, run ? (.05 + thr * .05 + v * .004) * (1 - hush * .6) : 0); set(this.road.a.gain, Math.min(.09, v * .009)); set(this.roof.a.gain, .05 + .13 * inside); set(this.rain.a.gain, .055 - .025 * inside, .3); set(this.hum.gain, hush * .004); }
+  horn(mute) { if (!this.c || !this.on) return; const c = this.c, t0 = c.currentTime; if (mute) { this.click(); return; } [0, .19].forEach((d, i) => { const t = t0 + d, o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter(), f2 = c.createBiquadFilter(); o.type = 'sawtooth'; o2.type = 'square'; const p = i ? 233 : 294; for (const [q, k] of [[o, 1], [o2, 1.004]]) { q.frequency.setValueAtTime(p * k * .86, t); q.frequency.linearRampToValueAtTime(p * k, t + .035); q.frequency.linearRampToValueAtTime(p * k * .9, t + .2); } f.type = 'bandpass'; f.frequency.value = 880; f.Q.value = 2.2; f2.type = 'peaking'; f2.frequency.value = 1700; f2.gain.value = 9; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.32, t + .02); g.gain.setValueAtTime(.3, t + .11); g.gain.exponentialRampToValueAtTime(1e-3, t + .2 + i * .06); o.connect(f); o2.connect(f); f.connect(f2).connect(g).connect(this.out); o.start(t); o2.start(t); o.stop(t + .3); o2.stop(t + .3); }); }
+  burst(f, dur, vol, type = 'lowpass', d = 0) { if (!this.c || !this.on) return; const c = this.c, t = c.currentTime + d, s = c.createBufferSource(); s.buffer = this.noise; const fl = c.createBiquadFilter(); fl.type = type; fl.frequency.setValueAtTime(f, t); fl.frequency.exponentialRampToValueAtTime(Math.max(40, f * .3), t + dur); const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + Math.min(.03, dur * .2)); g.gain.exponentialRampToValueAtTime(1e-4, t + dur); s.connect(fl).connect(g).connect(this.out); s.start(t, Math.random()); s.stop(t + dur + .05); }
+  tone(f, dur, vol, type = 'sine', d = 0) { if (!this.c || !this.on) return; const c = this.c, t = c.currentTime + d, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(1e-4, t + dur); o.connect(g).connect(this.out); o.start(t); o.stop(t + dur); }
+  thunder(d = 1) { this.burst(180, 2.8, .5, 'lowpass', d); this.burst(90, 4.2, .5, 'lowpass', d + .3); }
+  splash() { this.burst(1800, .45, .28, 'bandpass'); this.burst(300, .2, .3); }
+  bump() { this.burst(140, .22, .6); this.tone(62, .16, .3); }
+  click() { this.tone(1900, .03, .06, 'square'); this.burst(3000, .04, .1, 'highpass'); }
+  flag() { this.tone(880, .5, .1, 'triangle'); this.tone(1320, .7, .06, 'triangle', .02); this.click(); }
+  wiper() { this.burst(700, .3, .035, 'bandpass'); }
+  tick() { this.tone(980, .05, .035); }
+  chime(i) { this.tone([392, 440, 494, 587, 659, 587, 659, 784, 880, 988][i % 10], .9, .035); }
+  powerDown() { this.tone(100, .5, .16, 'sawtooth'); this.burst(400, .3, .3); }
+  powerUp() { this.click(); this.tone(100, .3, .1, 'sawtooth'); this.tone(660, .3, .03, 'sine', .1); }
+}

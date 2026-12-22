@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pop-up letter, Pranav</title>
+<meta name="claude:search" content="A letter from Pranav in Bengaluru that opens into a paper pop-up book. Turn the pages by dragging and every project rises as a mechanism you can operate: a calendar to tear, a fan of slides, a chained flap, a language wheel, a paper stage and a film strip. It ends on a reply card you can write on.">
+<meta name="description" content="A letter from Pranav in Bengaluru. It has moving parts.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f6efdf' d='M2 7h28v19H2z'/%3E%3Cpath fill='none' stroke='%239b2f1f' stroke-width='2' d='M2 7l14 11L30 7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Rozha+One&family=Mrs+Saint+Delafield&family=Nanum+Pen+Script&family=IBM+Plex+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali&family=Noto+Serif+Gujarati&family=Noto+Sans+Oriya&family=Noto+Serif+Devanagari&family=Noto+Naskh+Arabic&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+
+<header>
+  <p>Pranav, Bengaluru, India <span data-clock></span></p>
+  <button type="button" id="sound" aria-pressed="false"><svg viewBox="0 0 14 14" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 5.2h2.6l3-2.5v8.6l-3-2.5H2z"/><path class="wave" d="M9.6 4.8c1 1.2 1 3.2 0 4.4M11.3 3.4c1.8 2 1.8 5.2 0 7.2"/></svg><span>Sound off</span></button>
+</header>
+
+<main>
+  <section id="envelope" data-name="Envelope">
+    <h1>Hi, I’m Pranav.</h1>
+    <p>I wrote you a letter.<span class="only-book"> It has moving parts.</span></p>
+    <p class="do"><button type="button" class="tab" data-go="1">Open it</button></p>
+  </section>
+
+  <section id="hello" data-name="Hello">
+    <h2>Hi, I’m Pranav. <button type="button" id="hear" class="say" aria-label="Play how to pronounce Pranav"><svg viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 5.2h2.6l3-2.5v8.6l-3-2.5H2z"/><path d="M10 4.6c1.1 1.3 1.1 3.5 0 4.8"/></svg><span>hear it</span></button></h2>
+    <p>I build software that runs in production, and the bare metal it runs on. I’ve scaled products beyond $4M and 50K MAU.</p>
+    <p>I live in Bengaluru. <span data-now></span></p>
+    <p class="do"><button type="button" class="tab" id="dusk">Drag the sun</button><button type="button" class="tab" id="backnow" hidden>Back to now</button></p>
+  </section>
+
+  <section id="june-2027" data-name="June 2027">
+    <h2>June 2027</h2>
+    <p>Sealed until 1 June 2027.<span class="only-book"> Try the doors, or tear a sheet off the pad.</span><span class="only-plain"> Ask me in person.</span></p>
+    <p class="do"><button type="button" class="tab" id="tear" data-act="2">Tear off a sheet</button></p>
+  </section>
+
+  <section id="slidesgpt" data-name="SlidesGPT">
+    <h2><a href="https://slidesgpt.com" target="_blank" rel="noopener">SlidesGPT</a></h2>
+    <p>Top AI presentation maker in the ChatGPT and Claude Store. 5M+ users generated 10M+ decks.</p>
+    <p class="do"><button type="button" class="tab" data-act="3">Fan the deck</button></p>
+  </section>
+
+  <section id="indian-government" data-name="Indian Government">
+    <h2>Sovereign AI for the Indian Government.</h2>
+    <p class="do"><button type="button" class="tab" data-act="4">Try the flap</button></p>
+  </section>
+
+  <section id="namma-112" data-name="Namma 112">
+    <h2><a href="https://www.moneycontrol.com/news/india/bengaluru-police-roll-out-ai-enabled-emergency-helpline-namma-112-adds-10-languages-including-spanish-french-13903333.html" target="_blank" rel="noopener">Bengaluru Police 112</a></h2>
+    <p>AI voice agents for the Namma 112 emergency helpline, answering in 10 languages.</p>
+    <p class="only-plain">বাংলা, ગુજરાતી, ଓଡ଼ିଆ, মণিপুরী, कश्मीरी, नेपाली, অসমীয়া, Español, Français, العربية</p>
+    <p class="do"><button type="button" class="tab" data-act="5">Turn the wheel</button><span id="lang" aria-live="polite">বাংলা · Bengali</span></p>
+  </section>
+
+  <section id="mirzapur" data-name="Mirzapur S3">
+    <h2><a href="https://theadvertisingclub.net/award/emvies-2025-results/" target="_blank" rel="noopener">Mirzapur S3</a></h2>
+    <p>300K+ users on Mirzapur Season 3 AI campaign for Amazon Prime Video. Crossed $500K+. Won the Grand EMVIE Award 2025.</p>
+    <p class="do"><button type="button" class="tab" data-act="6">Pull the curtain</button></p>
+  </section>
+
+  <section id="copverse" data-name="Copverse">
+    <h2><a href="https://www.interactiveavenues.com/insights/interactive-avenues-wins-digital-agency-of-the-year-at-mma-smarties-india/index.html" target="_blank" rel="noopener">Join The Copverse</a></h2>
+    <p>Amazon Prime Video India AI campaign for Indian Police Force. 20K users, sole engineer, MMA Smarties Gold.</p>
+    <p class="do"><button type="button" class="tab" data-act="7">Pull the tab</button></p>
+  </section>
+
+  <section id="video" data-name="Video pipeline">
+    <h2>Autonomous YouTube Channel Pipeline</h2>
+    <p>Automated viral videos AI, built on <a href="https://remotion.dev" target="_blank" rel="noopener">Remotion</a>. Acquired for $50K.</p>
+    <p class="do"><button type="button" class="tab" data-act="8">Pull the film</button></p>
+  </section>
+
+  <section id="machines" data-name="Machines">
+    <h2>My machines</h2>
+    <p>Everything starts at the laptop and ends up on one of the always-on machines.</p>
+    <dl>
+      <div><dt>MacBook Pro 16″</dt><dd>I can close my laptop and my agents still keep running.</dd></div>
+      <div><dt>Workstation</dt><dd>12 cores, 64 GB RAM. Runs Proxmox, <a href="https://github.com/thecmdrunner/vfio-gpu-configs" target="_blank" rel="noopener">VFIO passthrough GPUs to VMs</a>.</dd></div>
+      <div><dt>Raspberry Pi 5</dt><dd>Home server in a mini PC case.<span class="only-book"> Try the power button.</span></dd></div>
+      <div><dt>Hetzner</dt><dd>8 vCPU, 16 GB RAM, Fedora. One slice of this rack is mine.</dd></div>
+      <div><dt>iPhone</dt><dd>Walkie-talkie / dispatch.</dd></div>
+      <div><dt>iPad</dt><dd>When I’m at a cafe.</dd></div>
+    </dl>
+    <p class="do"><button type="button" class="tab" id="lid" data-act="9">Shut the laptop</button><button type="button" class="tab" id="pi">Pi: on</button></p>
+  </section>
+
+  <section id="write" data-name="Write to me">
+    <h2>Write to me</h2>
+    <p>If any of this is useful to you, I’d like to hear about it. Email is best: <a href="mailto:hey@pranava.dev">hey@pranava.dev</a>. I’m also <a href="https://x.com/thecmdrunner" target="_blank" rel="noopener">@thecmdrunner</a> on X, and on <a href="https://github.com/thecmdrunner" target="_blank" rel="noopener">GitHub</a> and <a href="https://linkedin.com/in/pranavk7" target="_blank" rel="noopener">LinkedIn</a>.</p>
+    <label class="card"><span>Type on the card, or draw on it</span><textarea id="msg" rows="2" maxlength="220" placeholder="Dear Pranav,"></textarea></label>
+    <p class="do"><a class="tab" id="post" href="mailto:hey@pranava.dev">Post it</a><button type="button" class="tab" id="flip">Read the p.s.</button><button type="button" class="tab" id="wipe" hidden>Rub it out</button></p>
+    <p class="only-plain">p.s. Prod is fine, trust me.</p>
+  </section>
+</main>
+
+<p id="say" role="status"></p>
+
+<nav aria-label="Pages of the letter">
+  <button type="button" id="prev" aria-label="Turn back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div id="knots"></div>
+  <button type="button" id="where" aria-expanded="false" aria-controls="list"><span id="at">Envelope</span></button>
+  <button type="button" id="next" aria-label="Turn the page"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div id="list" hidden></div>
+</nav>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

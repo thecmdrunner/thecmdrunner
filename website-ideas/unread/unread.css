@@ -1,0 +1,94 @@
+@font-face{font-family:Unread;src:url(unread.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Unread Script";src:url(unread-script.woff2) format("woff2");font-display:block}
+@property --hot{syntax:"<color>";inherits:true;initial-value:#bcdcec}
+:root{
+  color-scheme:dark;
+  --field:#471a20;--ink:#bcdcec;--soft:#a3bfce;--sun:#f6df4b;--line:#7d5a63;
+  --edge:clamp(18px,4vw,72px);
+}
+*{box-sizing:border-box}
+html{background:var(--field);-webkit-text-size-adjust:100%;scrollbar-color:var(--line) var(--field)}
+body{margin:0;color:var(--ink);font:400 19px/1.5 Unread,Optima,Candara,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;font-synthesis:none}
+h1,h2,h3,p,ul{margin:0;padding:0;font-weight:400;font-size:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:6px;border-radius:3px}
+::selection{background:var(--sun);color:var(--field)}
+::highlight(turning){color:var(--hot)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+
+.skip{position:absolute;left:-999px;top:0}
+.skip:focus{left:var(--edge);top:8px;z-index:9;background:var(--field);padding:10px}
+.bar{position:fixed;z-index:5;inset:0 0 auto 0;background:var(--field);display:flex;justify-content:space-between;padding:env(safe-area-inset-top) calc(var(--edge) - 10px) 0;pointer-events:none}
+.bar>*{pointer-events:auto;min-height:44px;padding:9px 10px;color:var(--soft);text-decoration:none;font-size:17px;line-height:26px}
+.bar>*:hover{color:var(--sun)}
+
+main{padding:0 var(--edge)}
+section{padding-top:min(30vh,18vw)}
+article{padding-top:min(26vh,15vw)}
+article:first-of-type{padding-top:min(12vh,8vw)}
+
+/* A line of the specimen: every row is set to the full measure. */
+.line{--hot:var(--ink);font-size:clamp(28px,5vw,64px);line-height:1.13;text-align:justify;text-align-last:justify;transition:font-variation-settings 1.5s linear,--hot .7s ease;margin-top:clamp(20px,3.4vw,52px)}
+.line.set{font-size:0}
+.line .row{white-space:nowrap}
+.line.short{text-align:left;text-align-last:left}
+.line.turning{--hot:var(--sun);transition:font-variation-settings 1.5s linear,--hot .12s}
+.line.live{transition:none}
+.line.held{transition-duration:.28s}
+.line a{text-decoration:none}
+.line a:hover{color:var(--sun)}
+.line .peek{color:var(--sun)}
+.aside{margin-top:22px;font-size:clamp(19px,1.75vw,26px);line-height:1.42;max-width:31em;color:var(--soft);text-wrap:pretty}
+.aside a,.aside button{display:inline-block;min-height:44px;padding:8px 0;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+.aside a:hover,.aside button:hover{color:var(--sun)}
+
+.start{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:64px 0 28px}
+.start .line{margin-top:0}
+.start .aside{margin-top:clamp(28px,5vh,56px)}
+
+.plate{position:relative;height:190vh;margin-top:14vh}
+.plate>div{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:clip}
+.plate>div::before{content:attr(data-letter);font-size:min(92vh,150vw);line-height:1.1;margin-top:40px;color:var(--ink)}
+
+.scripts{list-style:none;display:flex;flex-wrap:wrap;gap:.22em .62em;margin-top:clamp(28px,4vw,64px);font:400 clamp(30px,4.7vw,76px)/1.45 "Noto Sans","Noto Sans Bengali","Noto Sans Gujarati","Noto Sans Oriya","Noto Sans Devanagari","Noto Sans Arabic",sans-serif;color:var(--soft)}
+.mac{margin-top:clamp(56px,9vw,150px)}
+
+.contacts{list-style:none;margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 48px}
+.contacts a{display:flex;justify-content:space-between;gap:16px;align-items:baseline;min-height:60px;padding:16px 0 12px;border-bottom:1px solid var(--line);text-decoration:none;font-size:clamp(20px,1.8vw,26px);line-height:1.2}
+.contacts a span{color:var(--soft)}
+.contacts a:hover,.contacts a:hover span{color:var(--sun)}
+
+.again{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:90px 0}
+.again .line{margin-top:0}
+
+.note{padding-bottom:18vh}
+.note textarea{display:block;width:100%;margin-top:clamp(24px,3vw,44px);padding:.12em 0 .22em;resize:none;overflow:hidden;background:none;border:0;border-bottom:2px solid var(--line);border-radius:0;color:var(--sun);caret-color:var(--ink);font:400 clamp(46px,8.4vw,132px)/1.16 Unread;outline:0}
+.note textarea:focus{border-color:var(--sun)}
+.note textarea::placeholder{color:var(--line);opacity:1}
+.send{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:start;margin-top:32px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.acts>*{min-height:52px;padding:12px 22px 10px;border:1.5px solid var(--ink);border-radius:26px 8px 26px 8px;text-decoration:none;line-height:26px;font-size:20px}
+.acts>*:hover{background:var(--ink);color:var(--field)}
+.acts>*:active{background:var(--sun);border-color:var(--sun);color:var(--field)}
+.acts [aria-disabled=true]{opacity:.45;pointer-events:none}
+#said{min-height:3em;margin-top:18px}
+.block{margin:0;padding:18px 20px;background:var(--ink);color:var(--field);border-radius:26px 26px 6px 26px;font:13px/1.02 "Apple Braille","Segoe UI Symbol","DejaVu Sans","Noto Sans Symbols 2",monospace;letter-spacing:0;white-space:pre;overflow:hidden;max-width:100%}
+
+#text{display:none;max-width:40rem;margin:0 auto;padding-top:84px;padding-bottom:96px;font-size:20px;line-height:1.55}
+#text h1{font-size:44px;line-height:1.15}#text h2{font-size:30px;margin-top:2em}#text h3{font-size:22px;margin-top:1.4em}
+#text p,#text li{margin-top:.7em}#text ul{padding-left:1.1em}
+.plain #page{display:none}.plain #text{display:block}
+
+@media (max-width:760px){
+  .send{grid-template-columns:minmax(0,1fr)}
+  .acts>*{flex:1 1 100%;text-align:center}
+  .plate{height:150vh;margin-top:6vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .line,.line.turning,.line.held{transition:--hot .8s ease}
+  .plate{height:auto}
+  .plate>div{position:static;height:auto;padding:4vh 0;grid-template-columns:1fr 1fr}
+  .plate>div::before,.plate>div::after{font-size:min(56vh,60vw);line-height:1.2;margin:0}
+  .plate>div::before{order:2}
+  .plate>div::after{content:attr(data-letter);font-family:Unread;font-variation-settings:normal;color:var(--soft)}
+}

@@ -1,0 +1,59 @@
+:root { color-scheme: dark; --ink: #f6eedc; --dim: #cdc3ae; --night: #0b0d11; --yel: #f2be2c; --ui: "Anek Kannada", "Hind", system-ui, sans-serif; --pad: max(22px, env(safe-area-inset-left)); }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: var(--night); color: var(--ink); font: 400 17px/1.5 var(--ui); -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+.gl body { overflow: hidden; overscroll-behavior: none; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#c { display: none; position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; outline: 0; }
+.gl #c { display: block; }
+#dip { display: none; position: fixed; inset: 0; background: #07080a; opacity: 1; pointer-events: none; transition: opacity .32s ease; }
+.gl #dip { display: block; } #dip.up { opacity: 0; } #dip.first { transition-duration: 1.4s; }
+button, a { font: inherit; color: inherit; touch-action: manipulation; } button { background: none; border: 0; cursor: pointer; padding: 0; } a { text-underline-offset: .18em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid var(--yel); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--yel); color: #17130a; }
+
+#ui { position: fixed; inset: 0; pointer-events: none; text-shadow: 0 1px 2px rgba(0,0,0,.75), 0 0 16px rgba(0,0,0,.6); }
+#ui button, #ui a, #cap p, .lede, .now, #menu { pointer-events: auto; }
+#ui::before { content: ""; position: absolute; inset: auto 0 0 0; height: 44%; background: linear-gradient(to top, rgba(7,8,11,.6), rgba(7,8,11,.3) 45%, rgba(7,8,11,0)); }
+#ui::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 150px; z-index: -1; background: linear-gradient(to bottom, rgba(7,8,11,.62), rgba(7,8,11,.28) 50%, rgba(7,8,11,0)); }
+#top { position: absolute; top: max(16px, env(safe-area-inset-top)); left: var(--pad); right: var(--pad); display: flex; justify-content: space-between; align-items: flex-start; }
+#where { line-height: 1.3; font-size: 16px; } #where b { display: block; font: 400 25px/1 "Akaya Kanadaka", var(--ui); margin-bottom: 3px; } #where span { color: var(--dim); font-variant-numeric: tabular-nums; }
+#tools { display: flex; gap: 6px; margin: -8px -10px 0 0; } #tools button { min-height: 44px; min-width: 44px; padding: 0 12px; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; } #tools svg { width: 21px; height: 21px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.8)); } #snd .wv, #snd[aria-pressed=true] .mx { display: none; } #snd[aria-pressed=true] .wv { display: inline; }
+
+#menu { position: absolute; top: 66px; right: var(--pad); width: min(340px, calc(100vw - 44px)); max-height: calc(100dvh - 90px); overflow: auto; background: #12161a; border-top: 5px solid var(--yel); padding: 12px 8px 10px; text-shadow: none; z-index: 5; box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+#menu ol { list-style: none; padding: 0; position: relative; } #menu ol::before { content: ""; position: absolute; left: 19px; top: 22px; bottom: 22px; width: 3px; background: #3c4a44; }
+#menu li button { display: flex; width: 100%; min-height: 44px; align-items: center; gap: 16px; padding: 0 12px; text-align: left; position: relative; } #menu li button::before { content: ""; width: 9px; height: 9px; margin-left: 0; border-radius: 50%; background: #12161a; border: 3px solid #7d9187; box-sizing: content-box; flex: none; } #menu li button[aria-current]::before { background: var(--yel); border-color: var(--yel); } #menu button:hover { color: var(--yel); }
+.extra { border-top: 1px solid #2b3338; margin: 8px 12px 0; padding-top: 6px; } .extra button { display: block; min-height: 44px; color: var(--dim); text-align: left; width: 100%; }
+
+#intro { position: absolute; left: var(--pad); bottom: max(34px, env(safe-area-inset-bottom)); width: min(560px, calc(100vw - 44px)); transition: opacity .4s; }
+#intro.off { opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
+.lede { font-size: clamp(19px, 1.75vw, 25px); line-height: 1.34; text-wrap: pretty; } .now { margin-top: 10px; color: var(--dim); } .now time { font-variant-numeric: tabular-nums; }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 22px; }
+#go, .btn { background: var(--yel); color: #1a1509; font: 400 25px/1 "Akaya Kanadaka", var(--ui); min-height: 56px; padding: 4px 26px 0; border-radius: 3px; text-shadow: none; box-shadow: 0 0 0 3px #1f5a3a, 0 10px 30px rgba(0,0,0,.5); transition: transform .16s cubic-bezier(.2,.8,.3,1), background .16s; } #go:hover, .btn:hover { background: #ffd04a; } #go:active, .btn:active { transform: translateY(2px); }
+.quiet { min-height: 44px; display: flex; align-items: center; gap: 8px; } .quiet svg { width: 18px; height: 18px; } .quiet:hover span { text-decoration: underline; text-underline-offset: .2em; }
+
+#cap { position: absolute; left: var(--pad); bottom: max(34px, env(safe-area-inset-bottom)); width: min(620px, calc(100vw - 330px)); opacity: 0; transform: translateY(6px); transition: opacity .35s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
+#cap.on { opacity: 1; transform: none; } #cap:not(.on) * { pointer-events: none !important; }
+#cap p, #cap h2 { font: 500 clamp(20px, 1.75vw, 26px)/1.36 var(--ui); text-wrap: pretty; } #cap b, #cap a { font-weight: 600; color: var(--yel); } #cap h2 { font: 400 clamp(34px, 3.4vw, 52px)/1.05 "Akaya Kanadaka", var(--ui); margin-bottom: 8px; } #cap p + p { margin-top: 6px; } #cap .sub { font-size: 17px; font-weight: 400; color: var(--dim); } #cap .sub a { font-weight: 500; }
+#cap .langs { display: flex; flex-wrap: wrap; gap: 0 14px; font-size: 17px; line-height: 1.5; } #cap .langs span { opacity: .35; transition: opacity .3s, color .3s; } #cap .langs .on { opacity: 1; } #cap .langs .cur { color: var(--yel); }
+#cap .row { display: flex; flex-wrap: wrap; gap: 2px 20px; margin-top: 10px; pointer-events: auto; } #cap .row button { min-height: 44px; font-size: 17px; font-weight: 500; color: var(--dim); } #cap .row button:hover { color: var(--ink); } #cap .row button[aria-current] { color: var(--yel); text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 2px; }
+#cap .links { display: flex; flex-wrap: wrap; gap: 0 18px; } #cap .links a { min-height: 44px; display: inline-flex; align-items: center; font-size: 19px; } #cap .btn { margin-top: 14px; } #cap .num { font-variant-numeric: tabular-nums; }
+#cap .ps { font: 400 27px/1.2 "Akaya Kanadaka", var(--ui); margin-top: 12px; } .plain { text-decoration: underline; text-underline-offset: .2em; min-height: 44px; }
+
+#pad { position: absolute; right: var(--pad); bottom: max(26px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 14px; opacity: 0; visibility: hidden; transition: opacity .3s; } #pad.on { opacity: 1; visibility: visible; }
+#horn { width: 68px; height: 68px; border-radius: 50%; background: #17191b; box-shadow: 0 0 0 3px #b98a34, 0 8px 24px rgba(0,0,0,.5); display: grid; place-items: center; transition: transform .1s; } #horn svg { width: 42px; fill: #d9a441; stroke: none; } #horn ellipse { fill: #4a4e52; } #horn.hit { transform: scale(.92); }
+#next { min-height: 52px; padding: 3px 18px 0; background: rgba(18,22,26,.82); font-weight: 600; font-size: 18px; border-radius: 3px; border-bottom: 3px solid var(--yel); } #next:hover { background: #1f262c; }
+#hint { position: absolute; left: 50%; top: 21%; translate: -50% 0; font-size: 18px; font-weight: 500; text-align: center; width: min(92vw, 640px); opacity: 0; transition: opacity .5s; } #hint.on { opacity: 1; }
+
+#page { max-width: 680px; margin: 0 auto; padding: 48px 22px 90px; } .gl #page { display: none; position: fixed; inset: 0; max-width: none; overflow: auto; background: var(--night); z-index: 10; } .gl #page.on { display: block; } .gl #page article { max-width: 680px; margin: 0 auto; }
+#page h1 { font: 400 clamp(44px, 9vw, 74px)/1 "Akaya Kanadaka", var(--ui); margin: 18px 0 18px; } #page h2 { font: 400 34px/1.1 "Akaya Kanadaka", var(--ui); margin: 44px 0 12px; } #page .big { font-size: 22px; line-height: 1.4; margin-bottom: 14px; } #page ul { padding: 0; list-style: none; } #page li { padding: 11px 0; border-top: 1px solid #262c31; } #page p { margin-bottom: 10px; } #page a { color: var(--yel); } #closeP { min-height: 44px; text-decoration: underline; text-underline-offset: .2em; }
+
+@media (max-width: 760px) {
+  #cap { width: calc(100vw - 44px); bottom: calc(max(20px, env(safe-area-inset-bottom)) + 84px); } #cap p { font-size: 18px; line-height: 1.36; } #cap .sub, #cap .langs { font-size: 16px; } #cap h2 { font-size: 36px; }
+  #pad { left: var(--pad); justify-content: space-between; bottom: max(20px, env(safe-area-inset-bottom)); flex-direction: row-reverse; } #snd span { display: none; }
+  .lede { font-size: 19px; } .go { margin-top: 16px; } #hint { top: 15%; }
+  body.room #cap, body.write #cap { bottom: max(20px, env(safe-area-inset-bottom)); } body.room #cap .row { gap: 0 18px; }
+}
+@media (max-height: 520px) { #intro .now { display: none; } .go { margin-top: 10px; } #cap { bottom: 12px; width: min(560px, calc(100vw - 270px)); } #cap p { font-size: 17px; line-height: 1.3; } #cap h2 { font-size: 26px; margin-bottom: 2px; } #cap .row { flex-wrap: nowrap; white-space: nowrap; margin-top: 0; gap: 0 18px; } #cap .row button { font-size: 16px; } #cap .langs { font-size: 15px; line-height: 1.35; } #cap .ps { font-size: 23px; margin-top: 2px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { transition-duration: .01ms !important; } #dip { transition-duration: .3s !important; } }
